@@ -29,6 +29,41 @@ class CiWorkflowTests(unittest.TestCase):
         self.assertLess(text.index("install-deps"), text.index("npm run test:e2e"))
 
 
+class DependencyTests(unittest.TestCase):
+    """package-lock.json is committed so a build today installs the same JavaScript packages as the one that passed CI."""
+
+    def lock(self):
+        with open(os.path.join(ROOT, "package-lock.json"), encoding="utf-8") as f:
+            return __import__("json").load(f)
+
+    def package(self):
+        with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as f:
+            return __import__("json").load(f)
+
+    def test_the_lockfile_exists_and_matches_package_json(self):
+        root = self.lock()["packages"][""]
+        pkg = self.package()
+        self.assertEqual(root.get("dependencies"), pkg.get("dependencies"))
+        self.assertEqual(root.get("devDependencies"), pkg.get("devDependencies"))
+
+    def test_the_lockfile_is_not_git_ignored(self):
+        with open(os.path.join(ROOT, ".gitignore"), encoding="utf-8") as f:
+            self.assertNotRegex(f.read(), r"(?m)^/?package-lock\.json")
+
+    def test_every_locked_package_comes_from_the_registry_with_a_checksum(self):
+        for name, info in self.lock()["packages"].items():
+            if name == "" or info.get("link"):
+                continue
+            self.assertTrue(info.get("resolved", "").startswith("https://registry.npmjs.org/"), name)
+            self.assertTrue(info.get("integrity", "").startswith("sha"), name)
+
+    def test_ci_installs_exactly_what_the_lockfile_says(self):
+        with open(os.path.join(ROOT, ".github", "workflows", "test.yml"), encoding="utf-8") as f:
+            text = f.read()
+        self.assertEqual(text.count("npm ci"), 2, "both jobs should install with npm ci")
+        self.assertNotRegex(text, r"npm install --no-audit")
+
+
 class CrawlWorkflowTests(unittest.TestCase):
     """The monthly crawl opens a pull request with a summary. A pull request made with the workflow's own token does not start the
     test workflow by itself, so the crawl starts it explicitly (hence workflow_dispatch and actions: write)."""

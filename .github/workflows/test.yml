@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: pip install -r requirements.txt pyarrow   # (requirements: pypdf) pyarrow: Overture importer tests; pypdf: PDF menu tests (both skip themselves without it)
       - run: pip install pyflakes && python3 -m pyflakes *.py scripts/*.py   # no unused imports or variables, no undefined names
       - run: npm test        # python3 -m unittest && node --test tests/js (no network, no browser)
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npm install --no-save playwright
       # System packages (mostly fonts) come from Ubuntu's mirrors. When the runner cannot reach them apt retries for ~10 minutes
       # and fails the whole job, before a single test has run. Give it three minutes, carry on with what the image has, and let

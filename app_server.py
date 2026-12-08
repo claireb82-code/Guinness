@@ -63,7 +63,7 @@ BUNDLED_STORE_PATH = os.path.join(ROOT_DIR, "server", "data", "user_store.json")
 ON_VERCEL = bool(os.environ.get("VERCEL"))
 SUBMISSIONS_DISABLED_MESSAGE = (
     "Community submissions are not enabled on this deployment: no database is configured, so "
-    "anything submitted would be lost. See the README (Deploying to Vercel)."
+    "anything submitted would be lost. See docs/deploying.md (Deploying to Vercel)."
 )
 STORE_PATH = os.environ.get("GUINNESS_STORE_PATH") or ("/tmp/user_store.json" if ON_VERCEL else BUNDLED_STORE_PATH)  # (tests use their own file)
 
