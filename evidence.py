@@ -18,6 +18,7 @@ Pure standard library; no I/O.
 """
 
 import copy
+import importlib.util
 import re
 
 TAG_OSM = "osm_tag"
@@ -157,11 +158,7 @@ MAX_PDF_PAGES = 8
 
 def pdf_support():
     """True when the optional pypdf library is installed (the crawler workflow and the deployed server install it)."""
-    try:
-        import pypdf  # noqa: F401
-    except ImportError:
-        return False
-    return True
+    return importlib.util.find_spec("pypdf") is not None
 
 
 def pdf_text(data):

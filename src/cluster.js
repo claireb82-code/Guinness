@@ -5,7 +5,7 @@ import { statusRank } from './order.js';
 /** From this zoom on (about 250 m per grid cell) every venue is drawn on its own. */
 export const CLUSTER_MAX_ZOOM = 15;
 /** Size of a grid cell in screen pixels: more than the biggest cluster marker (58 px), so pins in different cells rarely overlap much. */
-export const CLUSTER_CELL_PX = 66;
+const CLUSTER_CELL_PX = 66;
 
 const isCoord = (v) => Number.isFinite(v?.lat) && Number.isFinite(v?.lng);
 

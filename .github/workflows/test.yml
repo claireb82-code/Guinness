@@ -18,6 +18,7 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - run: pip install -r requirements.txt pyarrow   # (requirements: pypdf) pyarrow: Overture importer tests; pypdf: PDF menu tests (both skip themselves without it)
+      - run: pip install pyflakes && python3 -m pyflakes *.py scripts/*.py   # no unused imports or variables, no undefined names
       - run: npm test        # python3 -m unittest && node --test tests/js (no network, no browser)
       - run: npm run build   # the React UI must keep compiling
 
