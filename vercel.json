@@ -3,7 +3,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "includeFiles": "{app_server.py,guard.py,storage.py,evidence.py,geocode.py,overture.py,overpass.py,public/**,src/styles.css,server/data/*.json}"
+      "includeFiles": "{app_server.py,alerts.py,guard.py,storage.py,evidence.py,geocode.py,overture.py,overpass.py,public/**,src/styles.css,server/data/*.json}"
     }
   },
   "rewrites": [
