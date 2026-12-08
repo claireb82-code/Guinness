@@ -44,6 +44,12 @@ jobs:
         run: |
           python3 scripts/check_crawl_result.py --old "$RUNNER_TEMP/previous_results.json" --new server/data/swiss_crawl_results.json
           python3 -m unittest tests.test_evidence tests.test_repo tests.test_crawler
+      - name: Keep the result in case publishing fails (it takes about an hour to make)
+        uses: actions/upload-artifact@v4
+        with:
+          name: crawl-results
+          path: server/data/swiss_crawl_results.json
+          retention-days: 14
       - name: Push the result to a branch
         run: |
           git config user.name "github-actions[bot]"
@@ -52,10 +58,16 @@ jobs:
             echo "The crawl found nothing new; nothing to publish." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          # The crawl takes about an hour and main may have moved meanwhile. GitHub refuses a push made with this workflow's own token when
+          # the branch differs from main in .github/workflows/ (it happened on 2026-12-08), so build the branch on main's current tip and
+          # add only the results file.
+          cp server/data/swiss_crawl_results.json "$RUNNER_TEMP/new_results.json"
+          git fetch --depth=1 origin main
           BRANCH="data/crawl-$(date -u +%Y-%m-%d-%H%M)"
-          git checkout -b "$BRANCH"
+          git checkout -q -f -B "$BRANCH" origin/main
+          cp "$RUNNER_TEMP/new_results.json" server/data/swiss_crawl_results.json
           git add server/data/swiss_crawl_results.json
-          git commit -m "Update website crawl results ($(date -u +%F))"
+          git commit -q -m "Update website crawl results ($(date -u +%F))"
           git push origin "$BRANCH"
           echo "Pushed branch \`$BRANCH\`." | tee -a "$GITHUB_STEP_SUMMARY"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
