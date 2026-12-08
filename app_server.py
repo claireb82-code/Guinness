@@ -52,6 +52,7 @@ if __name__ == "__main__" and not os.environ.get("VERCEL") and not os.environ.ge
 
 import evidence
 import geocode
+import alerts
 import guard
 import overpass
 import overture
@@ -1534,6 +1535,14 @@ def load_venue_overrides():
     return {k: {f: x[f] for f in OVERRIDABLE_FIELDS if isinstance(x.get(f), str)} for k, x in rows.items() if isinstance(k, str) and isinstance(x, dict)}
 
 
+def alert_denial(venue, kind, note=""):
+    """Tell the owner a visitor said "no Guinness here" (see alerts.py). Whatever goes wrong, the visitor's report is unaffected."""
+    try:
+        alerts.send_denial_alert(venue, kind, note)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def load_reviewed_ids():
     """Every venue the owner has already checked by hand (kept, still being investigated, or removed). A review list must never show these again."""
     return _ids_in(REVIEWED_VENUES_PATH, "reviewed") | load_excluded_ids()
@@ -2645,6 +2654,8 @@ class GuinnessHandler(SimpleHTTPRequestHandler):
             all_v = get_all_combined_venues(store)
             existing = next((v for v in all_v if v["id"] == vid), None) or venue_snapshot
             updated = enrich_venue(existing, store) if existing and existing.get("id") else None
+            if alerts.is_denial(clean["servingFormat"]):
+                alert_denial(updated or {"id": vid, "name": (venue_snapshot or {}).get("name")}, "report", clean.get("note"))
             return self.send_json({"report": rep, "venue": updated})
 
         if parsed.path == "/api/relocate-venue":
@@ -2714,7 +2725,10 @@ class GuinnessHandler(SimpleHTTPRequestHandler):
                 },
             }
             backend.add_venue(store, new_venue)
-            return self.send_json({"venue": enrich_venue(new_venue, store)})
+            shown = enrich_venue(new_venue, store)
+            if alerts.is_denial(s_format):
+                alert_denial(shown, "added", clean["note"])
+            return self.send_json({"venue": shown})
 
         return self.send_json({"error": "Not found"}, 404)
 
