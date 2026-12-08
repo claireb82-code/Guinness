@@ -87,6 +87,26 @@ class CrawlWorkflowTests(unittest.TestCase):
         self.assertIn("continue-on-error: true", step)
         self.assertLess(text.index("git push origin"), text.index("Open a pull request"))
 
+    def test_regression_the_crawl_branch_is_built_on_the_latest_main_so_it_never_touches_workflow_files(self):
+        """The 2026-12-08 crawl ran for 44 minutes, then GitHub refused to publish it: 'refusing to allow a GitHub App to create or update
+        workflow .github/workflows/test.yml without workflows permission'. main had moved on (a merged pull request changed test.yml) while the
+        crawl ran, so a branch built on the old checkout differed from main in a workflow file. The branch must be main's current tip plus
+        only the results file."""
+        text = self.read("crawl.yml")
+        push = text[text.index("Push the result to a branch"):]
+        self.assertIn("git fetch", push)
+        self.assertRegex(push, r'git checkout -q -f -B "\$BRANCH" origin/main')
+        self.assertLess(push.index("git fetch"), push.index('git checkout -q -f -B "$BRANCH" origin/main'))
+        self.assertLess(push.index('git checkout -q -f -B "$BRANCH" origin/main'), push.index("git commit"))
+        self.assertNotRegex(push, r'git checkout -b "\$BRANCH"')
+
+    def test_regression_the_result_is_kept_as_an_artifact_before_publishing(self):
+        """The hour-long crawl's output was lost when publishing failed; keep it where it can be downloaded."""
+        text = self.read("crawl.yml")
+        self.assertIn("actions/upload-artifact@", text)
+        self.assertLess(text.index("actions/upload-artifact@"), text.index("Push the result to a branch"))
+        self.assertGreater(text.index("actions/upload-artifact@"), text.index("Check the result before publishing it"))
+
     def test_the_test_workflow_can_be_started_for_the_crawl_branch(self):
         self.assertRegex(self.read("test.yml"), r"(?m)^\s+workflow_dispatch:")
         self.assertRegex(self.read("crawl.yml"), r"gh workflow run test\.yml --ref")
