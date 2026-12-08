@@ -165,6 +165,19 @@ body {
 .city-pills .filter-pill { flex: 0 0 auto; white-space: nowrap; }
 .header-search > div:last-child { flex: 1 0 200px; }
 
+/* Desktop and tablet: the city buttons get a full-width row of their own under the brand, the search box and the actions (and wrap
+   if the window is narrow), so none is hidden behind the search box or off the edge. `display: contents` makes the search box
+   and the city row direct children of the header. A phone keeps its one swipeable line (the rules in the phone media query below);
+   a phone in landscape is excluded by the min-height. */
+@media (min-width: 769px) and (min-height: 501px) {
+  .top-header { row-gap: 0.55rem; }
+  .top-header > .brand-group { order: 1; }
+  .header-search { display: contents !important; } /* (the markup sets display: flex inline) */
+  .header-search > div:last-child { order: 2; min-width: 200px; max-width: 640px; }
+  .top-header > .header-actions { order: 3; }
+  .city-pills { order: 4; flex: 1 1 100%; flex-wrap: wrap; overflow: visible; padding-bottom: 0; }
+}
+
 /* Near me */
 .distance-badge {
   display: inline-flex;
