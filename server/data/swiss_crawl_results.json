@@ -1,7 +1,7 @@
 {
   "stats": {
-    "crawledAt": "2026-11-27T14:29:54.613512+00:00",
-    "durationSeconds": 3448.1,
+    "crawledAt": "2026-12-08T21:42:46.089206+00:00",
+    "durationSeconds": 3650.7,
     "totalSwissVenuesChecked": 26614,
     "byCategoryTotal": {
       "pub": 840,
@@ -9,78 +9,78 @@
       "restaurant": 18950,
       "hotel": 3980
     },
-    "totalVenuesWithWebsite": 28239,
+    "totalVenuesWithWebsite": 28246,
     "byCategoryWithWebsite": {
-      "restaurant": 18400,
-      "pub": 836,
-      "hotel": 5778,
+      "restaurant": 18407,
+      "pub": 839,
+      "hotel": 5775,
       "bar": 3225
     },
-    "uniqueWebsitesScanned": 27204,
-    "venuesWithWebsiteScanned": 28239,
-    "websitesReachableHttp200": 19830,
-    "venuesWithWebsiteReachable": 20640,
-    "websitesFromOverture": 535,
-    "venuesOnlyInOverture": 18334,
-    "guinnessWebsiteHits": 132,
+    "uniqueWebsitesScanned": 27212,
+    "venuesWithWebsiteScanned": 28246,
+    "websitesReachableHttp200": 19756,
+    "venuesWithWebsiteReachable": 20557,
+    "websitesFromOverture": 534,
+    "venuesOnlyInOverture": 18325,
+    "guinnessWebsiteHits": 137,
     "guinnessOsmTagHits": 88,
-    "totalGuinnessVenuesFound": 204,
-    "verifiedNoGuinnessCount": 20508,
+    "totalGuinnessVenuesFound": 211,
+    "verifiedNoGuinnessCount": 20420,
     "byRegion": {
       "zurich": {
-        "totalVenues": 2742,
-        "websitesScanned": 6528,
-        "guinnessConfirmed": 44,
-        "noGuinnessVerified": 4752
+        "totalVenues": 2740,
+        "websitesScanned": 6526,
+        "guinnessConfirmed": 51,
+        "noGuinnessVerified": 4715
       },
       "geneva": {
-        "totalVenues": 683,
-        "websitesScanned": 2029,
-        "guinnessConfirmed": 16,
-        "noGuinnessVerified": 1361
+        "totalVenues": 686,
+        "websitesScanned": 2032,
+        "guinnessConfirmed": 15,
+        "noGuinnessVerified": 1356
       },
       "lausanne": {
-        "totalVenues": 852,
-        "websitesScanned": 2385,
-        "guinnessConfirmed": 15,
-        "noGuinnessVerified": 1728
+        "totalVenues": 856,
+        "websitesScanned": 2389,
+        "guinnessConfirmed": 18,
+        "noGuinnessVerified": 1725
       },
       "basel": {
-        "totalVenues": 681,
-        "websitesScanned": 2025,
+        "totalVenues": 679,
+        "websitesScanned": 2024,
         "guinnessConfirmed": 16,
-        "noGuinnessVerified": 1453
+        "noGuinnessVerified": 1441
       },
       "bern": {
         "totalVenues": 1570,
         "websitesScanned": 4121,
-        "guinnessConfirmed": 40,
-        "noGuinnessVerified": 2951
+        "guinnessConfirmed": 39,
+        "noGuinnessVerified": 2937
       },
       "lucerne": {
-        "totalVenues": 733,
-        "websitesScanned": 2381,
-        "guinnessConfirmed": 21,
-        "noGuinnessVerified": 1752
+        "totalVenues": 738,
+        "websitesScanned": 2384,
+        "guinnessConfirmed": 22,
+        "noGuinnessVerified": 1742
       },
       "east": {
-        "totalVenues": 951,
+        "totalVenues": 952,
         "websitesScanned": 2402,
         "guinnessConfirmed": 23,
-        "noGuinnessVerified": 1795
+        "noGuinnessVerified": 1797
       },
       "alps": {
-        "totalVenues": 2209,
+        "totalVenues": 2212,
         "websitesScanned": 6368,
-        "guinnessConfirmed": 29,
-        "noGuinnessVerified": 4680
+        "guinnessConfirmed": 27,
+        "noGuinnessVerified": 4670
       }
     }
   },
   "starterChecks": {
     "al-brown-cow-zermatt": {
       "website": "https://hotelpost.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://hotelpost.ch/de/bars-clubs/",
@@ -91,18 +91,14 @@
     },
     "al-victoria-jungfrau": {
       "website": "https://victoria-jungfrau.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
-      "reachable": true,
-      "httpStatus": 200,
-      "checkedUrl": "https://www.victoria-jungfrau.ch/restaurants-bars/radius-by-stefan-beer/",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
+      "reachable": false,
       "foundOnMenu": false,
-      "typesFound": [],
-      "extractedPrice": null,
-      "snippets": []
+      "error": "page took too long to download"
     },
     "be-kornhauskeller": {
       "website": "https://kornhauskeller.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://kornhauskeller.ch",
@@ -113,7 +109,7 @@
     },
     "be-pickwick-bern": {
       "website": "https://pickwick.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.pickwick.ch/beer/",
@@ -131,7 +127,7 @@
     },
     "bs-paddys": {
       "website": "https://paddys.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://paddys.ch",
@@ -142,7 +138,7 @@
     },
     "bs-pickwick-basel": {
       "website": "https://pickwick.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.pickwick.ch/beer/",
@@ -160,7 +156,7 @@
     },
     "bs-trois-rois": {
       "website": "https://lestroisrois.com",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://lestroisrois.com/en/restaurants-bars/",
@@ -171,10 +167,10 @@
     },
     "ea-einstein-stgallen": {
       "website": "https://einstein.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
-      "checkedUrl": "https://einstein.ch/de/event/dj-shook-einstein-bar-19",
+      "checkedUrl": "https://einstein.ch/de/event/dj-shook-einstein-bar-20",
       "foundOnMenu": false,
       "typesFound": [],
       "extractedPrice": null,
@@ -182,7 +178,7 @@
     },
     "ge-angleterre": {
       "website": "https://dangleterrehotel.com",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://dangleterrehotel.com/dining-and-drinks",
@@ -193,7 +189,7 @@
     },
     "ge-mr-pickwick": {
       "website": "https://pickwick.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.pickwick.ch/beer/",
@@ -211,7 +207,7 @@
     },
     "ls-beau-rivage": {
       "website": "https://brp.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://brp.ch/restaurants-and-bars/",
@@ -222,7 +218,7 @@
     },
     "ls-king-size": {
       "website": "https://kingsizepub.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.kingsizepub.ch/carte-boissons",
@@ -239,7 +235,7 @@
     },
     "lu-pickwick-luzern": {
       "website": "https://pickwick.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.pickwick.ch/beer/",
@@ -257,7 +253,7 @@
     },
     "lu-pickwick-zug": {
       "website": "https://pickwick.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.pickwick.ch/beer/",
@@ -275,7 +271,7 @@
     },
     "lu-rathaus-brauerei": {
       "website": "https://rathausbrauerei.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://rathausbrauerei.ch/bierkarte",
@@ -286,7 +282,7 @@
     },
     "lu-shamrock-luzern": {
       "website": "http://www.shamrock-luzern.ch/",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "http://www.shamrock-luzern.ch/",
@@ -297,7 +293,7 @@
     },
     "zh-baur-au-lac": {
       "website": "https://bauraulac.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://bauraulac.ch/de/eat-drink/afternoon-tea.html",
@@ -308,7 +304,7 @@
     },
     "zh-james-joyce": {
       "website": "https://jamesjoyce.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.jamesjoyce.ch/speisekarte/",
@@ -319,7 +315,7 @@
     },
     "zh-kennedys": {
       "website": "https://www.kennedys.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.kennedys.ch/wp-content/uploads/2025/11/W25Kennedys_Menus_FD.pdf",
@@ -335,7 +331,7 @@
     },
     "zh-oliver-twist": {
       "website": "https://pickwick.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.pickwick.ch/beer/",
@@ -353,7 +349,7 @@
     },
     "zh-stars-stripes-oerlikon": {
       "website": "https://www.starsandstripes.ch/de/p/standorte/oerlikon-1115.html",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://www.starsandstripes.ch/de/filefly/api?action=stream&path=%2Fpdfs%2F202602ssoerlgetrankekartezugeschnitten.pdf",
@@ -368,7 +364,7 @@
     },
     "zh-zeughauskeller": {
       "website": "https://zeughauskeller.ch",
-      "checkedAt": "2026-11-27T14:29:54.613512+00:00",
+      "checkedAt": "2026-12-08T21:42:46.089206+00:00",
       "reachable": true,
       "httpStatus": 200,
       "checkedUrl": "https://zeughauskeller.ch",
@@ -441,7 +437,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -484,7 +480,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -511,6 +507,49 @@
       }
     },
     {
+      "id": "ch-node-267345323",
+      "city": "zurich",
+      "name": "Big Ben Westside Pub",
+      "category": "pub",
+      "address": "Hardstrasse 234, 8005 Zürich",
+      "lat": 47.3872345,
+      "lng": 8.519462,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://www.bigbenwestside.ch/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://bigbenwestside.ch/drinks-food/",
+      "phone": "+41 44 271 02 66",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness (mentioned on website)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "5.50 9.90 28.90 Feldschlösschen 5.00 8.90 24.90 Grimbergen 5.50 9.90 28.90 Guinness 5.90 9.90 28.90 Hop House 13 5.50 9.90 28.90 Kilkenny 5.90 9.90 28.90 Pilsner Urquell 5.90 9.9"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
       "id": "ch-node-269234985",
       "city": "zurich",
       "name": "The Porter House",
@@ -529,7 +568,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -574,7 +613,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -611,22 +650,17 @@
       "priceLevel": null,
       "website": "http://www.nelsonpubzurich.ch/",
       "websiteSource": "overture",
-      "menuUrl": "https://nelsonpubzurich.ch/wp-content/uploads/2026/09/2609-Getrankekarte-NE-LH.pdf",
+      "menuUrl": "http://www.nelsonpubzurich.ch/",
       "phone": null,
       "openNow": true,
       "editorialSummary": null,
       "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": true,
-        "typesFound": [
-          "Guinness (mentioned on website)"
-        ],
+        "checked": false,
+        "lastChecked": null,
+        "foundOnMenu": false,
+        "typesFound": [],
         "extractedPrice": null,
-        "snippets": [
-          "%............................................................ 9.60 / 5.60 GUINNESS (IRE) 4.2 %............................................................ 9.60 / 5.60 GUINNESS I",
-          ".5 %............................................................ 33cl 7.60 GUINNESS (IRE) 0.0 %............................................................ 44cl 8.60 PERONI (IT)"
-        ]
+        "snippets": []
       },
       "reviewCheck": {
         "mentionCount": 0,
@@ -640,6 +674,10 @@
         "reportedPrice": null,
         "hasZero": false,
         "recentReports": []
+      },
+      "tagCheck": {
+        "kind": "irish_name",
+        "text": "The name suggests an Irish pub. Nothing was checked, so this is a guess."
       }
     },
     {
@@ -661,7 +699,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -704,7 +742,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -712,6 +750,49 @@
         "extractedPrice": "CHF 9.00",
         "snippets": [
           "asser, Minzblätter, Limetten Offenausschank Hürlimann Lager CHF 8.00 (5dl) Guinness Draught CHF 9.00 (5dl) Grimbergen Blanche CHF 7.00 (3dl) Kilkenny CHF 9.00 (5dl) Feldschlösche"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-node-317023457",
+      "city": "zurich",
+      "name": "2. Akt",
+      "category": "pub",
+      "address": "Selnaustrasse 2, 8001 Zürich",
+      "lat": 47.3698304,
+      "lng": 8.5336387,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://2akt.ch/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://2akt.ch/food-drinks/",
+      "phone": "+41 44 201 65 64",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness Draught (On Tap)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "kt Getränkekarte 7 Biere vom Fass Hürlimann, Schneider Weisse, Grimbergen, Guinness, Hop House 13 und Brooklyn Lager 150 cl Für den ganzen Tisch Das Bier im Grossformat zum Spiel"
         ]
       },
       "reviewCheck": {
@@ -747,7 +828,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -793,7 +874,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -838,7 +919,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -882,7 +963,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -927,7 +1008,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -956,6 +1037,49 @@
       }
     },
     {
+      "id": "ch-node-428889564",
+      "city": "zurich",
+      "name": "Zeus",
+      "category": "pub",
+      "address": "Löwenstrasse 9, 8953 Dietikon",
+      "lat": 47.4058392,
+      "lng": 8.4018052,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://www.zeus-bar.ch/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://www.zeus-bar.ch/karte/",
+      "phone": null,
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness Draught (On Tap)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "göttli» 2 dl 4.00 | 4.50 Hürlimann offen 3 dl 4.90 | 5.50 5 dl 7.50 | 8.50 Guinness 5 dl 8.80 vom Fass Monatsbier Monatsbier Aktuell: Valaisanne Winter 3 dl 5.50 5 dl 8.50 Feldsc"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
       "id": "ch-node-498851423",
       "city": "zurich",
       "name": "Engel",
@@ -974,7 +1098,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1017,7 +1141,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -1062,7 +1186,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1108,7 +1232,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1151,7 +1275,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1194,7 +1318,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1237,7 +1361,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -1280,7 +1404,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1323,7 +1447,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -1452,7 +1576,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1495,7 +1619,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -1538,7 +1662,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -1583,7 +1707,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1626,7 +1750,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1669,7 +1793,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1713,7 +1837,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -1740,6 +1864,50 @@
       }
     },
     {
+      "id": "ch-node-11379725545",
+      "city": "zurich",
+      "name": "d'Garage",
+      "category": "restaurant",
+      "address": "Switzerland",
+      "lat": 47.3048982,
+      "lng": 8.8212019,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://d-garage.ch",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://d-garage.ch/wp-content/uploads/2025/10/Getraenkekarte.pdf",
+      "phone": "+41795753399",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness Draught (On Tap)",
+          "Guinness (Cans / Bottles)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "PRO DL 1 STUTZ GSPRÜTZTE WYSSE 5 STUTZ APÉROL SPRITZ 7 STUTZ BOTTLES O.A. GUINNESS DRAUGHT 50CL MORETTI 33CL BROOKLYN 33CL VALAISANNE PALE ALE 33CL VALAISANNE IPA / JUCIY 33CL M"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
       "id": "ch-node-11710850797",
       "city": "zurich",
       "name": "The Toucan Irish Pub",
@@ -1758,7 +1926,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -1802,14 +1970,14 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
         ],
         "extractedPrice": null,
         "snippets": [
-          "all, rugby, NFL, F1 - if it kicks off, we show it. Pull up a stool, grab a Guinness, sing every chant. 34 screens · 2 floors 8 sports broadcast ‹ › Foot match match Friends at Pi"
+          "all, rugby, NFL, F1 - if it kicks off, we show it. Pull up a stool, grab a Guinness, sing every chant. 34 screens · 2 floors 8 sports broadcast ‹ › match Crowd Celebration Crowd"
         ]
       },
       "reviewCheck": {
@@ -1888,7 +2056,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -1932,7 +2100,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -2020,7 +2188,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -2064,7 +2232,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -2107,7 +2275,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -2115,6 +2283,49 @@
         "extractedPrice": null,
         "snippets": [
           "à la pression, entre icônes incontournables et pépites craft locales. Une Guinness parfaitement servie, une Carlsberg fraîche ou ta prochaine découverte, ici chacun trouve sa pi"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-node-1758921857",
+      "city": "lausanne",
+      "name": "The Great Escape",
+      "category": "pub",
+      "address": "Rue Madeleine 18, 1003 Lausanne",
+      "lat": 46.5227776,
+      "lng": 6.6331436,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://www.the-great.ch",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://www.the-great.ch",
+      "phone": "+41 21 312 31 94",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness (mentioned on website)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "HUÎTRES IRISH OSTRA REGAL (JEUDI À SAMEDI 17H À 20H) 1 huître + 1 shot de Guinness (6cl) 6.– 3 pièces 15.– / 6 pièces 27.- — service de 12h à 22h30 — Les Burgers Sauf indication"
         ]
       },
       "reviewCheck": {
@@ -2150,7 +2361,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -2193,7 +2404,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -2238,7 +2449,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -2246,6 +2457,49 @@
         "extractedPrice": null,
         "snippets": [
           "IPA Blonde 5dl 10.- Grimbergen Ambrée 3 dl 7.- Grimbergen Ambrée 5dl 10.- Guinness 5dl 10.- Pichet Brooklyn, Grimbergen ou Guinness 1.5l 26.- Bières bouteille Valaisanne Pale Al"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-node-12003204070",
+      "city": "lausanne",
+      "name": "Wine not?",
+      "category": "bar",
+      "address": "Chemin des Prés-Morés 4, 1315 La Sarraz",
+      "lat": 46.6539833,
+      "lng": 6.5087762,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://wine-not.ch/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://wine-not.ch/carte/",
+      "phone": "+41799036176",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness (Cans / Bottles)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "sanne blanche 6.– 9.50 26.– 4,7 % vol Brooklyn IPA 6.– 9.50 26.– 4,6 % vol Guinness 6.– 10.– 28.– 4,2 % vol Bière bouteille Corona 7.50 33 cl · 4,5 % vol Desperados 8.– 33 cl · 5"
         ]
       },
       "reviewCheck": {
@@ -2281,7 +2535,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -2326,7 +2580,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -2372,7 +2626,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -2418,7 +2672,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -2461,7 +2715,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -2549,14 +2803,14 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
         ],
         "extractedPrice": null,
         "snippets": [
-          "t Essen Trinken Snacks Flammkuchen // Pinsa // Schnitzelbrot 16 Biersorten Guinness // Kilkenny // Hop House 13 Cocktails Mojito // Caipi // Aperol and many more Team samira // j"
+          "h Essen Trinken Snacks Flammkuchen // Pinsa // Schnitzelbrot 16 Biersorten Guinness // Kilkenny // Hop House 13 Cocktails Mojito // Caipi // Aperol and many more Team samira // j"
         ]
       },
       "reviewCheck": {
@@ -2635,7 +2889,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -2660,51 +2914,6 @@
       }
     },
     {
-      "id": "ch-node-9684415355",
-      "city": "basel",
-      "name": "Banca",
-      "category": "bar",
-      "address": "Switzerland",
-      "lat": 47.5542683,
-      "lng": 7.5927983,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "https://www.banca-basel.ch/",
-      "websiteSource": "overture",
-      "menuUrl": "https://www.banca-basel.ch/s/Banca-Signature-Drinks-Karte_web.pdf",
-      "phone": null,
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": false,
-        "typesFound": [],
-        "extractedPrice": null,
-        "snippets": [
-          "Spencer Cola-Sirup, Angostura Bitter, Wild Turkey Bourbon, Lagavullin 12, Guinness-Schaum hoher Alkoholgehalt | rauchig | warm The Dream Catcher Braulio, Cinzano Bianco, Kamille"
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      },
-      "tagCheck": {
-        "kind": "web_mention",
-        "text": "Its website mentions Guinness, but not clearly as something they serve (it could be a recipe or an event)."
-      }
-    },
-    {
       "id": "ch-node-13535126290",
       "city": "basel",
       "name": "Gibabo Restaurant & Bar",
@@ -2723,7 +2932,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -2809,7 +3018,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -2852,7 +3061,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -2895,7 +3104,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -2935,7 +3144,7 @@
       "priceLevel": null,
       "website": "https://imprevucafe.ch/",
       "websiteSource": "openstreetmap",
-      "menuUrl": "https://imprevucafe.ch/",
+      "menuUrl": "https://imprevucafe.ch/carte-et-lemporter/",
       "phone": "+41 26 422 16 71",
       "openNow": true,
       "editorialSummary": null,
@@ -2984,7 +3193,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -3028,7 +3237,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -3114,7 +3323,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -3243,7 +3452,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -3287,7 +3496,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -3330,7 +3539,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -3375,7 +3584,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -3420,7 +3629,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -3463,7 +3672,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -3506,7 +3715,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -3514,50 +3723,6 @@
         "extractedPrice": "CHF 5.00",
         "snippets": [
           "0 3 dl CHF 5.50 5 dl CHF 7.50 Brooklyn Lager 2.5 dl CHF 5.00 5 dl CHF 7.50 Guinness 2.5 dl CHF 5.00 5 dl CHF 7.50 Flaschenbiere Feldschlösschen Original 0.5 l CHF 5.50 Feldschlös"
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
-      "id": "ch-node-10223970482",
-      "city": "bern",
-      "name": "Schlawiner",
-      "category": "pub",
-      "address": "Switzerland",
-      "lat": 46.9334847,
-      "lng": 7.4193218,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "https://www.schlawiner.net",
-      "websiteSource": "openstreetmap",
-      "menuUrl": "https://www.schlawiner.net/menus",
-      "phone": null,
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": true,
-        "typesFound": [
-          "Guinness Draught (On Tap)",
-          "Guinness (Cans / Bottles)"
-        ],
-        "extractedPrice": "CHF 8.50",
-        "snippets": [
-          "pezial 5dl / 5,7% 7,80 CHF Cidre Möhl Straight Appel 3,3dl / 4,5% 6,50 CHF Guinness Draught Dose 5dl / 4,2% 8,50 CHF IPA Fleur de Lyss 7,50 CHF Stiegl Goldbräu 3,3 dl 6 CHF Weiss"
         ]
       },
       "reviewCheck": {
@@ -3593,7 +3758,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -3639,7 +3804,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -3682,7 +3847,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -3725,7 +3890,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -3771,7 +3936,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -3814,7 +3979,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -3858,7 +4023,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -3902,7 +4067,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -3929,50 +4094,6 @@
       }
     },
     {
-      "id": "ch-node-2088673041",
-      "city": "lucerne",
-      "name": "Flangans",
-      "category": "pub",
-      "address": "Bundesplatz 16, 6300 Zug",
-      "lat": 47.1721253,
-      "lng": 8.5150161,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "https://www.flanagans.ch/zug/",
-      "websiteSource": "openstreetmap",
-      "menuUrl": "https://www.flanagans.ch/zug/",
-      "phone": null,
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": true,
-        "typesFound": [
-          "Guinness (mentioned on website)"
-        ],
-        "extractedPrice": null,
-        "snippets": [
-          "Irish Pub in Zug| Bar | Events | Sport Live Streams | Guinness Beer --> Skip navigation View sitemap For reservation: 0 41 - 710 26 18 infozug ∂ flanagans.ch",
-          "rectly to find out about our available packages. Drinks Menu We also serve Guinness stout and Kilkenny Beer More to be announced soon. We also have free Wi-Fi More to be announce"
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
       "id": "ch-node-4021098532",
       "city": "lucerne",
       "name": "67 Sixtyseven Sportsbar",
@@ -3991,7 +4112,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -4035,7 +4156,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -4078,7 +4199,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -4123,7 +4244,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -4160,13 +4281,13 @@
       "priceLevel": null,
       "website": "https://augustbar.ch/",
       "websiteSource": "openstreetmap",
-      "menuUrl": "https://augustbar.ch/wp-content/uploads/2026/09/August_Karte_Sept.pdf",
+      "menuUrl": "https://augustbar.ch/wp-content/uploads/2026/12/August_Karte_DEZ.pdf",
       "phone": null,
       "openNow": true,
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -4209,7 +4330,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -4340,7 +4461,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -4384,7 +4505,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -4429,7 +4550,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -4473,7 +4594,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -4510,13 +4631,13 @@
       "priceLevel": null,
       "website": "https://augustbar.ch/",
       "websiteSource": "openstreetmap",
-      "menuUrl": "https://augustbar.ch/wp-content/uploads/2026/09/August_Karte_Sept.pdf",
+      "menuUrl": "https://augustbar.ch/wp-content/uploads/2026/12/August_Karte_DEZ.pdf",
       "phone": null,
       "openNow": true,
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -4559,7 +4680,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -4604,7 +4725,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -4734,7 +4855,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -4951,7 +5072,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -5081,7 +5202,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -5118,20 +5239,20 @@
       "priceLevel": null,
       "website": "https://www.lekoti.ch/",
       "websiteSource": "openstreetmap",
-      "menuUrl": "https://lekoti.ch/",
+      "menuUrl": "https://www.lekoti.ch/",
       "phone": "+41 27 565 05 45",
       "openNow": true,
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "ction\" tabindex=\"-1\" data-hook=\"item-action\" aria-label=\"La Guinness a trouvé sa place derrière notre bar 🍺☘️",
           "#KOTI #Guinness #LeChâble #Verbier #valdebagnes\" role=\"button\"></div><div><",
-          "O6b3xq856uuV6vfO-EZqFGLaHrEwVPUnzQ&amp;oe=6B0F6D2A\" alt=\"La Guinness a trouvé sa place derrière notre bar 🍺☘️",
+          "Pexul3yVPF88T9aE0kMEUs6npdXWU87TFQ&amp;oe=6B1E5E2A\" alt=\"La Guinness a trouvé sa place derrière notre bar 🍺☘️",
           "#KOTI #Guinness #LeChâble #Verbier #valdebagnes\" class=\"gallery-item-visibl"
         ]
       },
@@ -5172,7 +5293,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -5216,7 +5337,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -5346,7 +5467,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -5475,7 +5596,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -5520,7 +5641,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -5563,7 +5684,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -5608,7 +5729,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -5697,7 +5818,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -5743,7 +5864,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -5786,7 +5907,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -5831,7 +5952,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -5918,7 +6039,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -5963,7 +6084,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -6008,7 +6129,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -6051,7 +6172,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -6095,7 +6216,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -6139,16 +6260,16 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
         ],
         "extractedPrice": "CHF 7.00",
         "snippets": [
-          "la Galicia Feldschlösschen Flensburger Forst Franziskaner Fuller`s Glytter Guinness Gösser Hacker-Pschorr Bräu Haldengut Harviestoun Heineken Hoegaarden Holsten Hürlimann Innis &",
-          "erfügbar Asahi Breweries Super Dry KA 24x EW 5° 33cl CHF 2.80 42 verfügbar Guinness Pintglas 50cl CHF 7.00 >100 verfügbar Corona Extra KA 6x EW 4.5° 33cl CHF 1.90 57 verfügbar Je",
-          "be Ueli Bier Sorglos Alkoholfrei HA 24x MW 0.5° 33cl CHF 2.40 20 verfügbar Guinness Draught KA 24 x DO 4.2° 44cl CHF 4.00 >100 verfügbar Brauerei Fischerstube Ueli Bier Basilisk"
+          "alicia Eve Feldschlösschen Flensburger Forst Franziskaner Fuller`s Glytter Guinness Gösser Hacker-Pschorr Bräu Haldengut Harviestoun Heineken Hoegaarden Holsten Hürlimann Innis &",
+          "erfügbar Asahi Breweries Super Dry KA 24x EW 5° 33cl CHF 2.80 26 verfügbar Guinness Pintglas 50cl CHF 7.00 >100 verfügbar Corona Extra KA 6x EW 4.5° 33cl CHF 1.90 >100 verfügbar",
+          "ube Ueli Bier Sorglos Alkoholfrei HA 24x MW 0.5° 33cl CHF 2.40 8 verfügbar Guinness Draught KA 24 x DO 4.2° 44cl CHF 4.00 94 verfügbar Brauerei Fischerstube Ueli Bier Basilisk Si"
         ]
       },
       "reviewCheck": {
@@ -6227,7 +6348,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -6270,7 +6391,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -6278,6 +6399,49 @@
         "extractedPrice": null,
         "snippets": [
           "lait - 3dl* *Boisson à prix modéré 6.00 Cardinal blonde Grimbergen blanche Guinness brune Guinness IPA Brooklyn Lager Magners cidre Valaisanne Pale Ale Cardinal blonde Grimbergen"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-ov-2106c28c-b302-4034-b7cb-41e4dea2afb7",
+      "city": "lausanne",
+      "name": "Winenot ?",
+      "category": "bar",
+      "address": "Chemin des Prés-Morés 4, 1315 La Sarraz",
+      "lat": 46.65399,
+      "lng": 6.50928,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://wine-not.ch/",
+      "websiteSource": "overture",
+      "menuUrl": "https://wine-not.ch/carte/",
+      "phone": "+41799036176",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness (Cans / Bottles)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "sanne blanche 6.– 9.50 26.– 4,7 % vol Brooklyn IPA 6.– 9.50 26.– 4,6 % vol Guinness 6.– 10.– 28.– 4,2 % vol Bière bouteille Corona 7.50 33 cl · 4,5 % vol Desperados 8.– 33 cl · 5"
         ]
       },
       "reviewCheck": {
@@ -6313,7 +6477,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -6357,7 +6521,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -6384,6 +6548,51 @@
       }
     },
     {
+      "id": "ch-ov-2dc94d2b-46ed-4be0-8347-5579a89b45f6",
+      "city": "zurich",
+      "name": "Suppelade",
+      "category": "restaurant",
+      "address": "Lagerstrasse 119, 8004 Zürich",
+      "lat": 47.37988,
+      "lng": 8.52869,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "http://www.suppelade.ch/",
+      "websiteSource": "overture",
+      "menuUrl": "http://www.suppelade.ch/",
+      "phone": "+41786171809",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": false,
+        "typesFound": [],
+        "extractedPrice": null,
+        "snippets": [
+          "indsvoressen (Bio, Schweiz), Speck (Schweiz), Knoblauch, Thymian, Lorbeer, Guinness Bier, Tomate, Rüebli, Stangensellerie, Erbsen 16.50 gross 14.50 klein Dazu passt Wätterschmöck"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      },
+      "tagCheck": {
+        "kind": "web_mention",
+        "text": "Its website mentions Guinness, but not clearly as something they serve (it could be a recipe or an event)."
+      }
+    },
+    {
       "id": "ch-ov-2dd6b7e1-965f-4c2a-b367-550d9e4edfd0",
       "city": "zurich",
       "name": "Hotel Restaurant Bar Schiff",
@@ -6402,7 +6611,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -6445,7 +6654,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -6490,7 +6699,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -6535,7 +6744,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -6579,7 +6788,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -6622,7 +6831,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -6666,7 +6875,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -6754,7 +6963,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -6840,7 +7049,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -6885,7 +7094,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -6928,14 +7137,14 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
         ],
         "extractedPrice": null,
         "snippets": [
-          "t Essen Trinken Snacks Flammkuchen // Pinsa // Schnitzelbrot 16 Biersorten Guinness // Kilkenny // Hop House 13 Cocktails Mojito // Caipi // Aperol and many more Team samira // j"
+          "h Essen Trinken Snacks Flammkuchen // Pinsa // Schnitzelbrot 16 Biersorten Guinness // Kilkenny // Hop House 13 Cocktails Mojito // Caipi // Aperol and many more Team samira // j"
         ]
       },
       "reviewCheck": {
@@ -6971,7 +7180,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -7016,7 +7225,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -7059,7 +7268,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -7190,7 +7399,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -7233,7 +7442,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -7276,7 +7485,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -7365,7 +7574,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -7410,7 +7619,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -7453,7 +7662,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -7498,7 +7707,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -7543,7 +7752,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -7588,7 +7797,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -7596,6 +7805,49 @@
         "extractedPrice": null,
         "snippets": [
           "S CHAUDES 5.5| HEINEKEN ZERO (NL) 0.0% 8|NO ALC CORONA (MX) 5.0% 8|SPECIAL GUINNESS (IRL) 4.2% 8|STOUT CIDER BY RAMSEIER (CH) 4.0% | 8CIDER CLASSIC SHAKES | 9 CRA ZY SHA KES | 19"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-ov-9a48708d-8bd5-4dd8-836b-3ad83a504822",
+      "city": "basel",
+      "name": "Jerry's Bar",
+      "category": "bar",
+      "address": "Steinenvorstadt 69, 4051 Basel",
+      "lat": 47.55217,
+      "lng": 7.58808,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "http://www.jerrysbar.ch/",
+      "websiteSource": "overture",
+      "menuUrl": "http://www.jerrysbar.ch/drinks",
+      "phone": "+41612710108",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness (mentioned on website)"
+        ],
+        "extractedPrice": "CHF 8.50",
+        "snippets": [
+          "dl CHF 8.50 Sol Mexico 3.3 dl CHF 8.50 Erdinger Weissbier 3.3 dl CHF 8.50 Guinness dunkles Bier 3.3 dl CHF 8.50 Heineken 0.0 alkoholfrei 3.3 dl CHF 8.50 Alcopop Smirnoff Ice 4%"
         ]
       },
       "reviewCheck": {
@@ -7631,7 +7883,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -7639,6 +7891,49 @@
         "extractedPrice": null,
         "snippets": [
           "tet eine grosse Auswahl an offenen und Flaschenbieren, darunter Carlsberg, Guinness, Corona und Schneider Weisse. Dazu gibt es Cocktails, Spirituosen, Weine, Heissgetränke, Softg"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-ov-9b90b11c-dc0b-47df-b70f-a5828e28a485",
+      "city": "zurich",
+      "name": "Zeus Music Bar",
+      "category": "restaurant",
+      "address": "Löwenstrasse 9, 8953 Dietikon",
+      "lat": 47.40582,
+      "lng": 8.40175,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "http://www.zeusbar.ch/",
+      "websiteSource": "overture",
+      "menuUrl": "http://www.zeusbar.ch/karte/",
+      "phone": "+41447414046",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness Draught (On Tap)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "göttli» 2 dl 4.00 | 4.50 Hürlimann offen 3 dl 4.90 | 5.50 5 dl 7.50 | 8.50 Guinness 5 dl 8.80 vom Fass Monatsbier Monatsbier Aktuell: Valaisanne Winter 3 dl 5.50 5 dl 8.50 Feldsc"
         ]
       },
       "reviewCheck": {
@@ -7760,7 +8055,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -7806,7 +8101,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -7851,7 +8146,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -7896,7 +8191,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -7939,7 +8234,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -7948,6 +8243,49 @@
         "snippets": [
           "30 dl CHF 40,00 Hop House 13 – ein Craft Lager von der Open Gate Brewery (Guinness), Dublin. Gebraut mit Mosaic- und Topaz-Hopfen aus Amerika und Australien. Fruchtig, frisch un",
           "it Bananen- und Gewürznelken-Noten. Ein Klassiker der deutschen Braukunst. Guinness Draught Stout 4,2 % i 49 / 50 cl CHF 8,50 Guinness Draught Stout – das ikonische irische Stout"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-ov-ac00faba-4873-4634-af5e-0809a333ed6b",
+      "city": "lucerne",
+      "name": "Panoramahotel Braunwald",
+      "category": "hotel",
+      "address": "Dorfstrasse 3, 8784 Glarus Süd",
+      "lat": 46.93883,
+      "lng": 8.99772,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "http://www.panoramahotel-braunwald.ch/",
+      "websiteSource": "overture",
+      "menuUrl": "http://www.panoramahotel-braunwald.ch/bar/",
+      "phone": "+41556537030",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness (mentioned on website)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "nzeller: Weizenbier Naturtrüb 5 dl 7.20 Sonnwendlig Alkoholfrei 33 cl 6.20 Guinness 5 dl 7.60 2 Cocktails Snowshoe 17 Sidian Swiss Organic Vodka, Mikks Passion Lemon Climber 17 G"
         ]
       },
       "reviewCheck": {
@@ -7983,7 +8321,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -8028,7 +8366,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -8073,7 +8411,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -8101,6 +8439,49 @@
       }
     },
     {
+      "id": "ch-ov-b8769d38-e6f9-4b1a-9cd2-badd009d9f5c",
+      "city": "zurich",
+      "name": "The Yarn Hotel",
+      "category": "hotel",
+      "address": "Bahnhofstrasse 4, 8810 Horgen",
+      "lat": 47.26115,
+      "lng": 8.59652,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://theyarn.ch/",
+      "websiteSource": "overture",
+      "menuUrl": "https://www.theyarn.ch/",
+      "phone": "+41447256088",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness Draught (On Tap)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "Zürcher Geschnetzeltes · also cooks our room service THE TOUCAN IRISH PUB Guinness on tap, 20+ beers, some of the best burgers in town and live sport on the big screens FLORYA O"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
       "id": "ch-ov-b8a7c795-710d-43dd-ae03-eb1ad737a876",
       "city": "alps",
       "name": "The Dude - Alpine Pub Zermatt",
@@ -8119,7 +8500,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -8205,7 +8586,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -8248,7 +8629,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -8256,136 +8637,6 @@
         "extractedPrice": null,
         "snippets": [
           "lle DESPERADOS /.- ｜7.- Bouteille LEFFE BRUNE OU BLONDE /.- ｜8.- Bouteille GUINNESS / CIDRE /.- ｜7.- Bouteille CORONA 0.0 /.- ｜6.- Biere sans alcool FELDSCHLÖSSCHEN /.- ｜6.- Bier"
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
-      "id": "ch-ov-bdee2ff0-5930-416c-a73e-a1d1e7930304",
-      "city": "geneva",
-      "name": "Le Poids Public",
-      "category": "pub",
-      "address": "Rue de la Filature 23, 1227 Carouge",
-      "lat": 46.18581,
-      "lng": 6.14114,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "http://www.lepoidspublic.ch/",
-      "websiteSource": "overture",
-      "menuUrl": "http://www.lepoidspublic.ch/",
-      "phone": "+41223435798",
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": true,
-        "typesFound": [
-          "Guinness (mentioned on website)"
-        ],
-        "extractedPrice": null,
-        "snippets": [
-          "v1smN8\"></a></li><li><a href=\"./#comp-l0fld357\" aria-label=\"Guinness\" class=\"v1smN8\"></a></li></ol></nav></div><!--/$--></div></"
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
-      "id": "ch-ov-c06118a0-b474-4dcb-801f-14431dc6ec9e",
-      "city": "alps",
-      "name": "Pinte Pub & Club",
-      "category": "pub",
-      "address": "Gotthardstrasse 60, 6490 Andermatt",
-      "lat": 46.63357,
-      "lng": 8.59702,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "http://www.pinte-andermatt.ch/",
-      "websiteSource": "overture",
-      "menuUrl": "http://www.pinte-andermatt.ch/",
-      "phone": "+41418870151",
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": true,
-        "typesFound": [
-          "Guinness (mentioned on website)"
-        ],
-        "extractedPrice": null,
-        "snippets": [
-          "n&quot;:[0,&quot;Guinness with drop shot of Baileys &amp; Jameson&quot;],&quot;descri"
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
-      "id": "ch-ov-c50c6116-dc08-41b7-85c7-5825723b4380",
-      "city": "alps",
-      "name": "Makan Panasian Food",
-      "category": "restaurant",
-      "address": "Rue Théodore Stéphani 5, 3963 Crans-Montana",
-      "lat": 46.31235,
-      "lng": 7.48098,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "https://www.makan.rest/",
-      "websiteSource": "overture",
-      "menuUrl": "https://www.makan.rest/",
-      "phone": "0782637763",
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": true,
-        "typesFound": [
-          "Guinness Draught (On Tap)"
-        ],
-        "extractedPrice": null,
-        "snippets": [
-          "ooking down on the tables. A copper-tap bar pours Paulaner, Guinness, Leffe and the house Le Pub Special, and the Josper grill t",
-          "including the house Svegliato, and drafts such as Erdinger, Guinness, Leffe and Stella. DJ and Svegliato nights give the room a"
         ]
       },
       "reviewCheck": {
@@ -8421,7 +8672,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -8507,7 +8758,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -8551,7 +8802,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -8594,7 +8845,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -8639,7 +8890,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (Cans / Bottles)"
@@ -8682,7 +8933,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -8727,7 +8978,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -8772,7 +9023,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -8859,7 +9110,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -8902,7 +9153,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -8947,7 +9198,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -8992,7 +9243,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9037,7 +9288,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness (mentioned on website)"
@@ -9080,7 +9331,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -9124,7 +9375,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -9168,7 +9419,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -9211,7 +9462,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)"
@@ -9219,6 +9470,49 @@
         "extractedPrice": null,
         "snippets": [
           "r les déguster Bienvenue chez l'irlandais Un pub au Val de travers , de la Guinness, Guinness IPA et La Valaisanne non filtrée en pression en plus des traditionnelles bières blon"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-ov-fe62b219-ff54-446b-8d85-e9210d884ae7",
+      "city": "lucerne",
+      "name": "Kapello",
+      "category": "bar",
+      "address": "Hackenrüti 7, 6110 Wolhusen",
+      "lat": 47.05539,
+      "lng": 8.08562,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "http://www.kapello.ch/",
+      "websiteSource": "overture",
+      "menuUrl": "https://kapello.ch/wp-content/uploads/2024/10/Getraenkekarte-Online.pdf",
+      "phone": "+41414901818",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness (Cans / Bottles)"
+        ],
+        "extractedPrice": "CHF 4.50",
+        "snippets": [
+          "„DIVERSE“ 3,3dl WEIZENBIER Appenzeller Weizen Bügelflasche 5dl DUNKELBIER Guinness 5dl CHF 4.50/ 6 CHF 5 / 7 CHF 7 CHF 5.50 CHF 6 CHF 4.50 CHF 6 CHF 5 CHF 7 CHF 6 CHF 7 HEISSE G"
         ]
       },
       "reviewCheck": {
@@ -9254,7 +9548,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
@@ -9324,33 +9618,33 @@
       }
     },
     {
-      "id": "ch-node-11379725545",
-      "city": "zurich",
-      "name": "d'Garage",
-      "category": "restaurant",
+      "id": "ch-node-10223970482",
+      "city": "bern",
+      "name": "Schlawiner",
+      "category": "pub",
       "address": "Switzerland",
-      "lat": 47.3048982,
-      "lng": 8.8212019,
+      "lat": 46.9334847,
+      "lng": 7.4193218,
       "googleRating": null,
       "googleReviewCount": 0,
       "priceLevel": null,
-      "website": "https://d-garage.ch",
+      "website": "https://www.schlawiner.net",
       "websiteSource": "openstreetmap",
-      "menuUrl": "https://d-garage.ch/wp-content/uploads/2025/10/Getraenkekarte.pdf",
-      "phone": "+41795753399",
+      "menuUrl": "https://www.schlawiner.net/menus",
+      "phone": null,
       "openNow": true,
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T12:16:46.690852+00:00",
+        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
         "foundOnMenu": true,
         "typesFound": [
           "Guinness Draught (On Tap)",
           "Guinness (Cans / Bottles)"
         ],
-        "extractedPrice": null,
+        "extractedPrice": "CHF 8.50",
         "snippets": [
-          "PRO DL 1 STUTZ GSPRÜTZTE WYSSE 5 STUTZ APÉROL SPRITZ 7 STUTZ BOTTLES O.A. GUINNESS DRAUGHT 50CL MORETTI 33CL BROOKLYN 33CL VALAISANNE PALE ALE 33CL VALAISANNE IPA / JUCIY 33CL M"
+          "pezial 5dl / 5,7% 7,80 CHF Cidre Möhl Straight Appel 3,3dl / 4,5% 6,50 CHF Guinness Draught Dose 5dl / 4,2% 8,50 CHF IPA Fleur de Lyss 7,50 CHF Stiegl Goldbräu 3,3 dl 6 CHF Weiss"
         ]
       },
       "reviewCheck": {
@@ -9366,35 +9660,36 @@
         "hasZero": false,
         "recentReports": []
       },
-      "carriedOverFrom": "2026-11-27T12:16:46.690852+00:00"
+      "carriedOverFrom": "2026-11-27T14:29:54.613512+00:00"
     },
     {
-      "id": "ch-ov-fe62b219-ff54-446b-8d85-e9210d884ae7",
+      "id": "ch-node-2088673041",
       "city": "lucerne",
-      "name": "Kapello",
-      "category": "bar",
-      "address": "Hackenrüti 7, 6110 Wolhusen",
-      "lat": 47.05539,
-      "lng": 8.08562,
+      "name": "Flangans",
+      "category": "pub",
+      "address": "Bundesplatz 16, 6300 Zug",
+      "lat": 47.1721253,
+      "lng": 8.5150161,
       "googleRating": null,
       "googleReviewCount": 0,
       "priceLevel": null,
-      "website": "http://www.kapello.ch/",
-      "websiteSource": "overture",
-      "menuUrl": "https://kapello.ch/wp-content/uploads/2024/10/Getraenkekarte-Online.pdf",
-      "phone": "+41414901818",
+      "website": "https://www.flanagans.ch/zug/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://www.flanagans.ch/zug/",
+      "phone": null,
       "openNow": true,
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T12:16:46.690852+00:00",
+        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
         "foundOnMenu": true,
         "typesFound": [
-          "Guinness (Cans / Bottles)"
+          "Guinness (mentioned on website)"
         ],
-        "extractedPrice": "CHF 4.50",
+        "extractedPrice": null,
         "snippets": [
-          "„DIVERSE“ 3,3dl WEIZENBIER Appenzeller Weizen Bügelflasche 5dl DUNKELBIER Guinness 5dl CHF 4.50/ 6 CHF 5 / 7 CHF 7 CHF 5.50 CHF 6 CHF 4.50 CHF 6 CHF 5 CHF 7 CHF 6 CHF 7 HEISSE G"
+          "Irish Pub in Zug| Bar | Events | Sport Live Streams | Guinness Beer --> Skip navigation View sitemap For reservation: 0 41 - 710 26 18 infozug ∂ flanagans.ch",
+          "rectly to find out about our available packages. Drinks Menu We also serve Guinness stout and Kilkenny Beer More to be announced soon. We also have free Wi-Fi More to be announce"
         ]
       },
       "reviewCheck": {
@@ -9410,7 +9705,52 @@
         "hasZero": false,
         "recentReports": []
       },
-      "carriedOverFrom": "2026-11-27T12:16:46.690852+00:00"
+      "carriedOverFrom": "2026-11-27T14:29:54.613512+00:00"
+    },
+    {
+      "id": "ch-ov-c50c6116-dc08-41b7-85c7-5825723b4380",
+      "city": "alps",
+      "name": "Makan Panasian Food",
+      "category": "restaurant",
+      "address": "Rue Théodore Stéphani 5, 3963 Crans-Montana",
+      "lat": 46.31235,
+      "lng": 7.48098,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://www.makan.rest/",
+      "websiteSource": "overture",
+      "menuUrl": "https://www.makan.rest/",
+      "phone": "0782637763",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "foundOnMenu": true,
+        "typesFound": [
+          "Guinness Draught (On Tap)"
+        ],
+        "extractedPrice": null,
+        "snippets": [
+          "ooking down on the tables. A copper-tap bar pours Paulaner, Guinness, Leffe and the house Le Pub Special, and the Josper grill t",
+          "including the house Svegliato, and drafts such as Erdinger, Guinness, Leffe and Stella. DJ and Svegliato nights give the room a"
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      },
+      "carriedOverFrom": "2026-11-27T14:29:54.613512+00:00"
     }
   ],
   "verifiedNoGuinnessSample": [
@@ -9433,7 +9773,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9474,7 +9814,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9515,7 +9855,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9556,7 +9896,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9597,7 +9937,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9638,7 +9978,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9679,7 +10019,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9720,7 +10060,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9761,53 +10101,12 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "Scanned https://pizzazueri.ch (HTTP 200) — 0 mentions of Guinness."
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
-      "id": "ch-no-node-104276014",
-      "city": "zurich",
-      "name": "Turbinenhalle",
-      "category": "restaurant",
-      "address": "Badenerstrasse 571, 8048 Zürich",
-      "lat": 47.3841009,
-      "lng": 8.4964028,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "https://www.restaurant-turbinenbraeu.ch/",
-      "websiteSource": "openstreetmap",
-      "menuUrl": "https://www.restaurant-turbinenbraeu.ch/beer-a-part",
-      "phone": "+41 43 311 57 67",
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": false,
-        "typesFound": [],
-        "extractedPrice": null,
-        "snippets": [
-          "Scanned https://www.restaurant-turbinenbraeu.ch/beer-a-part (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
@@ -9843,7 +10142,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9884,7 +10183,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9925,7 +10224,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -9966,7 +10265,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10007,7 +10306,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10048,7 +10347,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10089,7 +10388,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10130,7 +10429,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10171,12 +10470,53 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "Scanned https://www.tibits.ch/de/essen/menuekarte (HTTP 200) — 0 mentions of Guinness."
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-no-node-246251884",
+      "city": "zurich",
+      "name": "Sorrell Hotel Krone",
+      "category": "hotel",
+      "address": "Marktgasse 49, 8400 Winterthur",
+      "lat": 47.4993787,
+      "lng": 8.7274052,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://www.kronewinterthur.ch/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://www.kronewinterthur.ch/",
+      "phone": "+41 52 208 18 18",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": false,
+        "typesFound": [],
+        "extractedPrice": null,
+        "snippets": [
+          "Scanned https://www.kronewinterthur.ch/ (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
@@ -10212,7 +10552,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10253,7 +10593,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10294,7 +10634,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10335,7 +10675,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10376,7 +10716,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10417,7 +10757,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10458,7 +10798,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10499,7 +10839,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10540,7 +10880,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10581,7 +10921,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10622,7 +10962,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10663,7 +11003,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10704,7 +11044,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10745,7 +11085,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10786,7 +11126,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10827,7 +11167,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10868,53 +11208,12 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "Scanned https://loklak.ch/ (HTTP 200) — 0 mentions of Guinness."
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
-      "id": "ch-no-node-266812256",
-      "city": "zurich",
-      "name": "Lokal",
-      "category": "restaurant",
-      "address": "Tannenstrasse 67a, Switzerland",
-      "lat": 47.5055769,
-      "lng": 8.5913355,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "https://www.restaurantlokal.ch/",
-      "websiteSource": "openstreetmap",
-      "menuUrl": "https://www.restaurantlokal.ch/",
-      "phone": "+41448657978",
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": false,
-        "typesFound": [],
-        "extractedPrice": null,
-        "snippets": [
-          "Scanned https://www.restaurantlokal.ch/ (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
@@ -10950,7 +11249,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -10991,7 +11290,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11032,7 +11331,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11073,7 +11372,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11114,7 +11413,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11155,53 +11454,12 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "Scanned https://www.soho-zurich.ch/tapas-grill/ (HTTP 200) — 0 mentions of Guinness."
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
-      "id": "ch-no-node-267345323",
-      "city": "zurich",
-      "name": "Big Ben Westside Pub",
-      "category": "pub",
-      "address": "Hardstrasse 234, 8005 Zürich",
-      "lat": 47.3872345,
-      "lng": 8.519462,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "https://www.bigbenwestside.ch/",
-      "websiteSource": "openstreetmap",
-      "menuUrl": "https://bigbenwestside.ch/drinks-food/",
-      "phone": "+41 44 271 02 66",
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": false,
-        "typesFound": [],
-        "extractedPrice": null,
-        "snippets": [
-          "Scanned https://bigbenwestside.ch/drinks-food/ (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
@@ -11237,7 +11495,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11278,7 +11536,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11319,7 +11577,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11360,7 +11618,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11401,7 +11659,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11442,7 +11700,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11483,7 +11741,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11524,7 +11782,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11565,7 +11823,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11606,7 +11864,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11647,7 +11905,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11688,7 +11946,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11729,7 +11987,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11770,7 +12028,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11811,7 +12069,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11852,7 +12110,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11893,7 +12151,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11934,7 +12192,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -11975,7 +12233,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12016,7 +12274,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12057,7 +12315,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12098,12 +12356,53 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "Scanned https://www.ambassadorhotel.ch/ (HTTP 200) — 0 mentions of Guinness."
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-no-node-268474433",
+      "city": "zurich",
+      "name": "Restaurant Pumpstation",
+      "category": "restaurant",
+      "address": "Utoquai 10, 8008 Zürich",
+      "lat": 47.3636438,
+      "lng": 8.546378,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "http://www.pumpstation.ch/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "http://www.pumpstation.ch/",
+      "phone": "+41 44 260 96 69",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": false,
+        "typesFound": [],
+        "extractedPrice": null,
+        "snippets": [
+          "Scanned http://www.pumpstation.ch/ (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
@@ -12139,7 +12438,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12180,7 +12479,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12221,7 +12520,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12262,7 +12561,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12303,7 +12602,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12344,7 +12643,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12385,7 +12684,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12426,7 +12725,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12467,7 +12766,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12508,7 +12807,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12549,7 +12848,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12590,7 +12889,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12631,7 +12930,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12672,7 +12971,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12713,7 +13012,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12748,18 +13047,18 @@
       "priceLevel": null,
       "website": "https://www.ristorante-aroma.ch/",
       "websiteSource": "openstreetmap",
-      "menuUrl": "https://www.ristorante-aroma.ch/",
+      "menuUrl": "https://ristorante-aroma.ch/restaurant/restaurant-flowfood/",
       "phone": null,
       "openNow": true,
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
-          "Scanned https://www.ristorante-aroma.ch/ (HTTP 200) — 0 mentions of Guinness."
+          "Scanned https://ristorante-aroma.ch/restaurant/restaurant-flowfood/ (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
@@ -12795,7 +13094,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12836,7 +13135,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12877,7 +13176,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12918,7 +13217,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -12959,7 +13258,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13000,7 +13299,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13041,53 +13340,12 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "Scanned https://restaurant-blockhus.ch/ (HTTP 200) — 0 mentions of Guinness."
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
-      "id": "ch-no-node-270800540",
-      "city": "zurich",
-      "name": "Weisser Wind",
-      "category": "restaurant",
-      "address": "Switzerland",
-      "lat": 47.3688249,
-      "lng": 8.5455086,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "https://weisserwind.ch/",
-      "websiteSource": "openstreetmap",
-      "menuUrl": "https://weisserwind.ch/",
-      "phone": null,
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": false,
-        "typesFound": [],
-        "extractedPrice": null,
-        "snippets": [
-          "Scanned https://weisserwind.ch/ (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
@@ -13123,7 +13381,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13164,7 +13422,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13205,7 +13463,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13246,7 +13504,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13287,7 +13545,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13328,7 +13586,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13369,7 +13627,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13410,7 +13668,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13451,7 +13709,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13492,7 +13750,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13533,7 +13791,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13574,7 +13832,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13615,7 +13873,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13656,7 +13914,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13697,53 +13955,12 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "Scanned https://restaurant-weisseskreuz.ch/ (HTTP 200) — 0 mentions of Guinness."
-        ]
-      },
-      "reviewCheck": {
-        "mentionCount": 0,
-        "sentiment": "none",
-        "excerpts": []
-      },
-      "crowdCheck": {
-        "confirmedCount": 0,
-        "deniedCount": 0,
-        "servingFormat": "unknown",
-        "reportedPrice": null,
-        "hasZero": false,
-        "recentReports": []
-      }
-    },
-    {
-      "id": "ch-no-node-271149013",
-      "city": "zurich",
-      "name": "Migros Restaurant",
-      "category": "restaurant",
-      "address": "Falkenstrasse 19-21, 8008 Zürich",
-      "lat": 47.3654324,
-      "lng": 8.5478765,
-      "googleRating": null,
-      "googleReviewCount": 0,
-      "priceLevel": null,
-      "website": "https://filialen.migros.ch/de/migros-restaurant-zuerich-stadelhofen",
-      "websiteSource": "openstreetmap",
-      "menuUrl": "https://filialen.migros.ch/de/migros-restaurant-zuerich-stadelhofen",
-      "phone": "+41 44 261 46 64",
-      "openNow": true,
-      "editorialSummary": null,
-      "menuCheck": {
-        "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
-        "foundOnMenu": false,
-        "typesFound": [],
-        "extractedPrice": null,
-        "snippets": [
-          "Scanned https://filialen.migros.ch/de/migros-restaurant-zuerich-stadelhofen (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
@@ -13779,7 +13996,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13820,7 +14037,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13861,7 +14078,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13902,7 +14119,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -13943,12 +14160,53 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "Scanned https://www.brasserie-lipp.ch/ (HTTP 200) — 0 mentions of Guinness."
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-no-node-271411936",
+      "city": "zurich",
+      "name": "Lotti",
+      "category": "restaurant",
+      "address": "Werdmühleplatz 3, 8001 Zürich",
+      "lat": 47.3751744,
+      "lng": 8.5397124,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://www.lotti-lokal.ch/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://www.lotti-lokal.ch/",
+      "phone": "+41 43 399 01 01",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": false,
+        "typesFound": [],
+        "extractedPrice": null,
+        "snippets": [
+          "Scanned https://www.lotti-lokal.ch/ (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
@@ -13984,7 +14242,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -14025,7 +14283,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -14066,7 +14324,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -14107,7 +14365,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -14148,7 +14406,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -14189,7 +14447,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -14230,7 +14488,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -14271,7 +14529,7 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
@@ -14312,12 +14570,94 @@
       "editorialSummary": null,
       "menuCheck": {
         "checked": true,
-        "lastChecked": "2026-11-27T14:29:54.613512+00:00",
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
         "foundOnMenu": false,
         "typesFound": [],
         "extractedPrice": null,
         "snippets": [
           "Scanned https://hotelduparc.ch/ (HTTP 200) — 0 mentions of Guinness."
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-no-node-279180951",
+      "city": "zurich",
+      "name": "Dupont Brasserie & Bar",
+      "category": "bar",
+      "address": "Beatenplatz 4, 8001 Zürich",
+      "lat": 47.3761856,
+      "lng": 8.5413414,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://dupont.ch/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://dupont.ch/",
+      "phone": null,
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": false,
+        "typesFound": [],
+        "extractedPrice": null,
+        "snippets": [
+          "Scanned https://dupont.ch/ (HTTP 200) — 0 mentions of Guinness."
+        ]
+      },
+      "reviewCheck": {
+        "mentionCount": 0,
+        "sentiment": "none",
+        "excerpts": []
+      },
+      "crowdCheck": {
+        "confirmedCount": 0,
+        "deniedCount": 0,
+        "servingFormat": "unknown",
+        "reportedPrice": null,
+        "hasZero": false,
+        "recentReports": []
+      }
+    },
+    {
+      "id": "ch-no-node-279180960",
+      "city": "zurich",
+      "name": "Sala of Tokyo",
+      "category": "restaurant",
+      "address": "Switzerland",
+      "lat": 47.3761821,
+      "lng": 8.5402129,
+      "googleRating": null,
+      "googleReviewCount": 0,
+      "priceLevel": null,
+      "website": "https://sala-of-tokyo.ch/",
+      "websiteSource": "openstreetmap",
+      "menuUrl": "https://sala-of-tokyo.ch/menus/",
+      "phone": "+41 44 271 52 90",
+      "openNow": true,
+      "editorialSummary": null,
+      "menuCheck": {
+        "checked": true,
+        "lastChecked": "2026-12-08T21:42:46.089206+00:00",
+        "foundOnMenu": false,
+        "typesFound": [],
+        "extractedPrice": null,
+        "snippets": [
+          "Scanned https://sala-of-tokyo.ch/menus/ (HTTP 200) — 0 mentions of Guinness."
         ]
       },
       "reviewCheck": {
