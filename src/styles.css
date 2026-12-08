@@ -178,6 +178,12 @@ body {
   .city-pills { order: 4; flex: 1 1 100%; flex-wrap: wrap; overflow: visible; padding-bottom: 0; }
 }
 
+/* Desktop and tablet: the three filter groups sit left to right and wrap (Venue type and Near me share a line where they fit),
+   instead of being spread to opposite edges. */
+@media (min-width: 769px) and (min-height: 501px) {
+  .toolbar-strip { justify-content: flex-start; column-gap: 1.75rem; row-gap: 0.45rem; }
+}
+
 /* Near me */
 .distance-badge {
   display: inline-flex;
