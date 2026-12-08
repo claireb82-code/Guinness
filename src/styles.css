@@ -749,3 +749,29 @@ body {
   .add-prompt { padding: 0.5rem 0.85rem; }
   .add-prompt-btn, .add-prompt-close { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
+
+/* Numbered cluster markers: nearby venues grouped at country and region zoom. The ring colour is the best status among the members
+   (the same colours as the pins and the map key). */
+.pin-cluster-wrap { background: none; border: 0; }
+.pin-cluster {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #171310;
+  border: 3px solid #8c7e6d;
+  color: #f5efe6;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 0 0 4px rgba(23, 19, 16, 0.55), 0 2px 8px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+.pin-cluster-confirmed_draught { border-color: #15803d; }
+.pin-cluster-cans_or_bottles { border-color: #4ade80; }
+.pin-cluster-likely_serves { border-color: #fbbf24; }
+.pin-cluster-no_guinness { border-color: #f87171; }
+.pin-cluster-unverified { border-color: #8c7e6d; }
+.pin-cluster:focus-visible { outline: 3px solid #c8a45d; outline-offset: 2px; }

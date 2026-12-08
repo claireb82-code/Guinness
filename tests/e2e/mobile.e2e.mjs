@@ -83,7 +83,21 @@ test('phone: tapping a venue opens a full-screen sheet, and closing it returns t
 test('phone: markers open the details, and the Map and List tabs switch back and forth', { skip: skip() }, async () => {
   const { page, context, tap } = await open(app.react, { device: 'iPhone 13' });
   assert.ok((await page.locator('.leaflet-marker-icon').count()) > 5, 'markers are drawn');
-  await tap('.leaflet-marker-icon', { force: true }); // markers overlap near Zurich; whichever is on top opens its venue
+  // The whole-country view groups nearby venues into numbered clusters; tapping one zooms in, until single venue pins appear.
+  // (Tap a marker that is really on screen: the map is larger than the visible part of the page.)
+  const tapOnScreen = async (selector) => {
+    const pt = await page.evaluate((sel) => {
+      const r = [...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect())
+        .find((b) => b.left > 12 && b.right < innerWidth - 12 && b.top > 190 && b.bottom < innerHeight - 90);
+      return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
+    }, selector);
+    if (pt) await page.touchscreen.tap(pt.x, pt.y);
+    return Boolean(pt);
+  };
+  for (let i = 0; i < 10 && !(await tapOnScreen('.custom-pint-marker')); i += 1) {
+    assert.ok(await tapOnScreen('.pin-cluster'), 'a cluster to zoom into');
+    await page.waitForTimeout(900);
+  }
   await page.waitForSelector('.detail-drawer');
   await tap('.drawer-close');
   assert.equal(await page.locator('.sidebar-list').isVisible(), false, 'closing the details returns to the map');

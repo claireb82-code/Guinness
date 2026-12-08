@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPlaywright, startApp, routeOffline, haveLeaflet, haveBuild } from './helpers.mjs';
 import { distanceKm, RADII_KM } from '../../src/geo.js';
+import { statusRank } from '../../src/order.js';
 
 const pw = loadPlaywright();
 const unavailable = !pw ? 'Playwright is not installed' : !haveLeaflet() ? 'leaflet dev dependency missing (npm install)' : !haveBuild() ? 'dist/ missing (npm run build)' : false;
@@ -32,7 +33,7 @@ const expectedWithin = (origin, km) =>
     .filter(serves)
     .map((v) => ({ ...v, d: distanceKm({ lat: origin.latitude, lng: origin.longitude }, v) }))
     .filter((v) => v.d <= km)
-    .sort((a, b) => a.d - b.d);
+    .sort((a, b) => statusRank(a) - statusRank(b) || a.d - b.d); // best-evidenced first, then nearest
 
 // auto: false (default) switches the automatic Near me off, so the tests below can start from "Anywhere" and click;
 // the "default on" tests pass auto: true to get the real first-visit behaviour.
@@ -62,10 +63,10 @@ const cardDistances = async (page) => (await page.$$eval('.venue-card .distance-
 const viewBounds = (page) =>
   page.$eval('.leaflet-container', (el) => ({ north: +el.dataset.viewNorth, south: +el.dataset.viewSouth, east: +el.dataset.viewEast, west: +el.dataset.viewWest }));
 const inBounds = (v, b) => v.lat <= b.north && v.lat >= b.south && v.lng <= b.east && v.lng >= b.west;
-// Expected list: serving venues inside the view, nearest the centre of the view first.
+// Expected list: serving venues inside the view, Confirmed before Possible and then nearest the centre of the view first.
 const expectedInView = (b) => {
   const centre = { lat: (b.north + b.south) / 2, lng: (b.east + b.west) / 2 };
-  return all.filter(serves).filter((v) => inBounds(v, b)).sort((x, y) => distanceKm(centre, x) - distanceKm(centre, y));
+  return all.filter(serves).filter((v) => inBounds(v, b)).sort((x, y) => statusRank(x) - statusRank(y) || distanceKm(centre, x) - distanceKm(centre, y));
 };
 const nearestServing = (origin) => all.filter(serves).sort((a, b) => distanceKm({ lat: origin.latitude, lng: origin.longitude }, a) - distanceKm({ lat: origin.latitude, lng: origin.longitude }, b))[0];
 const radiusPill = (label) => `.near-me-group .filter-pill:text-is("${label === 'Anywhere' ? label : `📍 ${label}`}")`;
@@ -289,7 +290,11 @@ test('phone: Near me lives in the filters sheet; the list is sorted by distance 
   assert.ok((await page.locator('.user-location-marker').count()) === 1 && (await page.locator('path.near-me-circle').count()) === 1, 'map frames you and the radius (the map tab is the default)');
   await tap('.mobile-nav button:has-text("List")');
   const distances = await cardDistances(page);
-  assert.ok(distances.length >= 3 && distances.every((d, i) => i === 0 || d >= distances[i - 1] - 0.051), `ascending: ${distances}`);
+  // The status shown on each card (Confirmed, Confirmed (cans / bottles), Possible): the list must read best-evidenced first.
+  const ranks = (await page.$$eval('.venue-card .status-badge', (b) => b.map((x) => x.className.match(/status-(?!badge)(\w+)/)[1]))).map((status) => statusRank({ guinnessSummary: { status } }));
+  assert.ok(distances.length >= 3 && ranks.every((r, i) => i === 0 || r >= ranks[i - 1]), `Confirmed before Possible: ${ranks}`);
+  assert.ok(new Set(ranks).size >= 2, `the test needs both Confirmed and Possible venues in range: ${ranks}`);
+  assert.ok(distances.every((d, i) => i === 0 || ranks[i] !== ranks[i - 1] || d >= distances[i - 1] - 0.051), `nearest first inside a status: ${distances} / ${ranks}`);
   const { scrollW, clientW } = await page.evaluate(() => ({ scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth }));
   assert.equal(scrollW, clientW);
   await context.close();
