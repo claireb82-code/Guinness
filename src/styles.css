@@ -442,6 +442,9 @@ body {
     width: 310px;
     min-width: 260px;
   }
+}
+/* Up to 1100 px the detail panel covers part of the map instead of squeezing it: beside the list it left the map about 250 px wide at 1024 px. */
+@media (max-width: 1100px) {
   .detail-drawer {
     position: absolute;
     right: 0;
@@ -794,3 +797,13 @@ body {
 .pin-cluster-no_guinness { border-color: #f87171; }
 .pin-cluster-unverified { border-color: #8c7e6d; }
 .pin-cluster:focus-visible { outline: 3px solid #c8a45d; outline-offset: 2px; }
+
+/* Standalone page, desktop and tablet: the map buttons get a row of their own under the map-style switcher (and wrap), instead of being
+   centred over the whole map, where they ended up on the switcher once the detail panel made the map narrower (about 250 px at 1024 px).
+   On a very wide screen there is room for them beside the switcher. */
+@media (min-width: 769px) and (min-height: 501px) {
+  .map-scan-buttons { top: 3.6rem !important; left: 56px !important; right: 0.85rem !important; transform: none !important; justify-content: flex-start !important; }
+}
+@media (min-width: 1700px) and (min-height: 501px) {
+  .map-scan-buttons { top: 0.85rem !important; right: 330px !important; }
+}

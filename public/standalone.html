@@ -705,19 +705,25 @@
                   })
                   .join('');
 
+            // The crawl's numbers, said exactly: venues with a website (OpenStreetMap and Overture Maps), how many of those websites could be
+            // read, and how many could not (those stay "not checked"). With no stats at all the banner is left out, not filled with made-up numbers.
             const cs = state.swissCrawlStats || {};
-            const totalChecked = (cs.totalSwissVenuesChecked || 26613).toLocaleString();
-            const sitesScanned = (cs.venuesWithWebsiteScanned || 1912).toLocaleString();
-            const totalWithWeb = (cs.totalVenuesWithWebsite || 9459).toLocaleString();
-
-            sidebarEl.innerHTML = `
+            const withSite = Number(cs.totalVenuesWithWebsite) || 0;
+            const readable = Number(cs.venuesWithWebsiteReachable) || 0;
+            const dataBanner =
+              withSite > 0 && readable > 0 && readable <= withSite
+                ? `
               <div style="padding:0.55rem 0.9rem;border-bottom:1px solid #2b231b;background:rgba(200,164,93,0.08);font-size:0.69rem;color:#d7cbb8;display:flex;flex-direction:column;gap:0.18rem;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-weight:700;color:#e2be75;">🇨🇭 Where this data comes from</span>
-                  <span style="color:#9c8e7b;font-weight:600;">OpenStreetMap</span>
+                  <span style="color:#9c8e7b;font-weight:600;">OpenStreetMap · Overture Maps</span>
                 </div>
-                <div>Checked <strong>${totalChecked}</strong> Swiss hospitality venues (<strong>${totalWithWeb}</strong> with websites; <strong>${sitesScanned}</strong> websites read; the rest could not be checked).</div>
-              </div>
+                <div>We looked at <strong>${withSite.toLocaleString()}</strong> Swiss venues with a website: <strong>${readable.toLocaleString()}</strong> websites could be read; <strong>${(withSite - readable).toLocaleString()}</strong> could not (those stay "not checked").</div>
+              </div>`
+                : '';
+
+            sidebarEl.innerHTML = `
+              ${dataBanner}
               <div style="padding:0.7rem 0.9rem;border-bottom:1px solid #332a21;display:flex;align-items:center;justify-content:space-between;background:#14110e;">
                 <div>
                   <div style="font-size:0.8rem;font-weight:700;color:#f5efe6;">
