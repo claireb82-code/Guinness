@@ -1543,7 +1543,7 @@ def alert_denial(venue, kind, note=""):
         pass
 
 
-def load_reviewed_ids():
+def load_reviewed_ids():  # called by the review-page tooling (a review list must never show these again); the tests cover it
     """Every venue the owner has already checked by hand (kept, still being investigated, or removed). A review list must never show these again."""
     return _ids_in(REVIEWED_VENUES_PATH, "reviewed") | load_excluded_ids()
 
@@ -2114,7 +2114,6 @@ def fetch_google_places_live(api_key, lat, lng, radius=3500, scrape_menus=True, 
             "https://www.google.com/maps/search/?api=1&query="
             + urllib.parse.quote_plus(f"{name} {address}")
         )
-        found_any = bool(menu_check.get("foundOnMenu")) or mentions > 0
         venues.append({
             "id": f"gplace-{p.get('id')}",
             "googlePlaceId": p.get("id"),

@@ -1,6 +1,6 @@
 // The phone breakpoint. Must match the media query in styles.css (tests/js/mobileLayout.test.js checks that).
 // On a phone the app shows one pane at a time, with a bottom bar to switch between them.
-export const PHONE_QUERY = '(max-width: 768px), (max-height: 500px) and (orientation: landscape)';
+const PHONE_QUERY = '(max-width: 768px), (max-height: 500px) and (orientation: landscape)';
 
 export const isPhoneLayout = () => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches;
 
