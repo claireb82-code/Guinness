@@ -19,6 +19,7 @@ import { priceDisplay } from './price.js';
 import { isAdvanced } from './advanced.js';
 import { readPromptHidden, writePromptHidden } from './addPrompt.js';
 import { orderVenues } from './order.js';
+import { isPhoneLayout } from './layout.js';
 import { RADII_KM, DEFAULT_RADIUS_KM, distanceKm, formatDistance, formatRadius, inView, nearest, pickRadius, locationErrorMessage } from './geo.js';
 import { readNearMePref, writeNearMePref } from './nearMePref.js';
 import { MapCanvas } from './components/MapCanvas.jsx';
@@ -562,7 +563,7 @@ export default function App() {
               type="text"
               className="stout-input"
               style={{ width: '100%', paddingLeft: 30, fontSize: '0.79rem' }}
-              placeholder="Search venues, streets, or menu items (e.g. '0.0', 'oysters')..."
+              placeholder={isPhoneLayout() ? 'Search venues or streets' : "Search venues, streets, or menu items (e.g. '0.0', 'oysters')..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -628,29 +629,6 @@ export default function App() {
         </div>
 
         {/* Guinness Verification Filter */}
-        <div className="pill-group">
-          <span style={{ fontSize: '0.72rem', color: '#9c8e7b', fontWeight: 600, marginRight: 4 }}>
-            GUINNESS FILTER:
-          </span>
-          {[
-            { id: 'all', label: 'Show All' },
-            { id: 'serves_any', label: '✓ Serves Guinness' },
-            { id: 'draught_only', label: '🍺 Draught On Tap' },
-            { id: 'on_menu', label: '📜 Found on Menu' },
-            { id: 'in_reviews', label: '💬 In Google Reviews' },
-            { id: 'guinness_zero', label: '0.0 Available' },
-          ].map((gf) => (
-            <button
-              key={gf.id}
-              type="button"
-              className={`filter-pill ${guinnessFilter === gf.id ? 'active' : ''}`}
-              onClick={() => setGuinnessFilter(gf.id)}
-            >
-              {gf.label}
-            </button>
-          ))}
-        </div>
-
         {/* Near me: filter by distance from the visitor (nearest first). The position never leaves the browser. */}
         <div className="pill-group near-me-group" role="group" aria-label="Distance from you">
           <span style={{ fontSize: '0.72rem', color: '#9c8e7b', fontWeight: 600, marginRight: 4 }} title="Your location is only used in your browser to filter and sort this list.">
@@ -682,6 +660,29 @@ export default function App() {
             </span>
           )}
         </div>
+        <div className="pill-group">
+          <span style={{ fontSize: '0.72rem', color: '#9c8e7b', fontWeight: 600, marginRight: 4 }}>
+            GUINNESS FILTER:
+          </span>
+          {[
+            { id: 'all', label: 'Show All' },
+            { id: 'serves_any', label: '✓ Serves Guinness' },
+            { id: 'draught_only', label: '🍺 Draught On Tap' },
+            { id: 'on_menu', label: '📜 Found on Menu' },
+            { id: 'in_reviews', label: '💬 In Google Reviews' },
+            { id: 'guinness_zero', label: '0.0 Available' },
+          ].map((gf) => (
+            <button
+              key={gf.id}
+              type="button"
+              className={`filter-pill ${guinnessFilter === gf.id ? 'active' : ''}`}
+              onClick={() => setGuinnessFilter(gf.id)}
+            >
+              {gf.label}
+            </button>
+          ))}
+        </div>
+
       </div>
 
       {/* Main Split Workspace */}

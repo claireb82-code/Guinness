@@ -18,6 +18,7 @@ import {
 import { PintIcon, formatCategoryLabel } from './PintIcon.jsx';
 import { safeHttpUrl } from '../safeUrl.js';
 import { formatDistance } from '../geo.js';
+import { showReviewSection, showCrowdCounts, evidencePageUrl } from '../detailSections.js';
 
 function highlightGuinnessText(text) {
   if (!text) return null;
@@ -329,7 +330,7 @@ export function VenueDetailPanel({ venue, distanceKm = null, onClose, onScanMenu
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 700, fontSize: '0.86rem' }}>
               <FileSearch size={16} color="#c8a45d" />
-              <span>1. Online Menu & Website Check</span>
+              <span>Online Menu & Website Check</span>
             </div>
             <span
               style={{
@@ -393,6 +394,17 @@ export function VenueDetailPanel({ venue, distanceKm = null, onClose, onScanMenu
             </div>
           )}
 
+          {evidencePageUrl(venue) && (
+            <a
+              href={evidencePageUrl(venue)}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.74rem', color: '#c8a45d', marginBottom: '0.65rem' }}
+            >
+              <ExternalLink size={12} /> See the page we read{/\.pdf($|[?&#])/i.test(decodeURIComponent(evidencePageUrl(venue))) ? ' (PDF)' : ''}
+            </a>
+          )}
+
           <form onSubmit={handleRunMenuScan} style={{ display: 'flex', gap: '0.4rem', marginTop: '0.35rem' }}>
             <input
               type="text"
@@ -409,7 +421,8 @@ export function VenueDetailPanel({ venue, distanceKm = null, onClose, onScanMenu
           </form>
         </div>
 
-        {/* PILLAR 2: GOOGLE PLACES REVIEWS & EDITORIAL ANALYSIS */}
+        {/* PILLAR 2: GOOGLE PLACES REVIEWS & EDITORIAL ANALYSIS (only when there are reviews to show) */}
+        {showReviewSection(venue) && (
         <div
           style={{
             background: '#1b1612',
@@ -421,7 +434,7 @@ export function VenueDetailPanel({ venue, distanceKm = null, onClose, onScanMenu
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.55rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 700, fontSize: '0.86rem' }}>
               <MessageSquare size={16} color="#c8a45d" />
-              <span>2. Google Reviews Mention Check</span>
+              <span>Google Reviews Mention Check</span>
             </div>
             <span
               style={{
@@ -471,6 +484,7 @@ export function VenueDetailPanel({ venue, distanceKm = null, onClose, onScanMenu
             </p>
           )}
         </div>
+        )}
 
         {/* PILLAR 3: CROWDSOURCED AVAILABILITY */}
         <div
@@ -484,7 +498,7 @@ export function VenueDetailPanel({ venue, distanceKm = null, onClose, onScanMenu
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 700, fontSize: '0.86rem' }}>
               <Users size={16} color="#c8a45d" />
-              <span>3. Been here? Tell us</span>
+              <span>Been here? Tell us</span>
             </div>
             <button
               type="button"
@@ -496,10 +510,12 @@ export function VenueDetailPanel({ venue, distanceKm = null, onClose, onScanMenu
             </button>
           </div>
 
-          <div style={{ fontSize: '0.75rem', color: '#b8ab99', marginBottom: '0.6rem' }}>
-            Confirmed by <strong style={{ color: '#6ee7b7' }}>{crowdCheck.confirmedCount || 0}</strong> scouts ·{' '}
-            Denied by <strong style={{ color: '#fca5a5' }}>{crowdCheck.deniedCount || 0}</strong>
-          </div>
+          {showCrowdCounts(venue) && (
+            <div style={{ fontSize: '0.75rem', color: '#b8ab99', marginBottom: '0.6rem' }}>
+              Confirmed by <strong style={{ color: '#6ee7b7' }}>{crowdCheck.confirmedCount || 0}</strong> scouts ·{' '}
+              Denied by <strong style={{ color: '#fca5a5' }}>{crowdCheck.deniedCount || 0}</strong>
+            </div>
+          )}
 
           {showReportForm && (
             <form
