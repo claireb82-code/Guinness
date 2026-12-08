@@ -85,8 +85,10 @@ for (const width of [390, 360]) {
       const cs = getComputedStyle(el);
       const ctx = document.createElement('canvas').getContext('2d');
       ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      return { text: el.placeholder, textWidth: ctx.measureText(el.placeholder).width, room: el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) };
+      return { text: el.placeholder, textWidth: ctx.measureText(el.placeholder).width, room: el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), inputWidth: el.clientWidth };
     });
+    // The cause of a tight hint: the search box was only ~250 px wide on every phone (an inline align-items: center beat the stylesheet's stretch).
+    assert.ok(m.inputWidth >= width - 80, `the search box spans the phone: ${m.inputWidth} px of ${width} px`);
     assert.ok(m.textWidth <= m.room, `"${m.text}" is ${Math.round(m.textWidth)} px in ${Math.round(m.room)} px`);
     await context.close();
   });

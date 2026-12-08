@@ -492,7 +492,7 @@ body {
     width: 100%;
     max-width: none !important;
     flex-direction: column;
-    align-items: stretch;
+    align-items: stretch !important; /* the element has an inline "align-items: center" that left the search box only ~250 px wide on every phone */
     gap: 0.5rem;
   }
   :is(.m-ui, .standalone-ui) .city-pills {
@@ -716,7 +716,7 @@ body {
   :is(.m-ui, .standalone-ui) .top-header { flex-wrap: nowrap; padding: 0.3rem 0.75rem; padding-top: calc(0.3rem + env(safe-area-inset-top, 0px)); gap: 0.5rem; }
   :is(.m-ui, .standalone-ui) .brand-group { flex: 0 0 auto; }
   :is(.m-ui, .standalone-ui) .brand-title { font-size: 1rem; }
-  :is(.m-ui, .standalone-ui) .header-search { order: 2; flex: 1 1 0 !important; flex-direction: row; align-items: center; }
+  :is(.m-ui, .standalone-ui) .header-search { order: 2; flex: 1 1 0 !important; flex-direction: row; align-items: center !important; }
   :is(.m-ui, .standalone-ui) .header-search > div:last-child { flex: 1 1 140px; }
   :is(.m-ui, .standalone-ui) .city-pills { flex: 0 1 45%; margin: 0; padding: 0; max-width: none; }
   :is(.m-ui, .standalone-ui) .header-actions { order: 3; }
