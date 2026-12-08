@@ -329,7 +329,9 @@ class NameGuessRecheckTests(unittest.TestCase):
     def test_pubs_bars_and_unread_sites_keep_the_guess(self):
         for stored in (self.stored("pub"), self.stored("bar"), self.stored("restaurant", checked=False)):
             self.assertEqual(evidence.sanitise_static_venue(stored), stored)
-            self.assertEqual(app.compute_guinness_status(stored)["reason"], "Irish-sounding name (not checked)")
+        self.assertEqual(app.compute_guinness_status(self.stored("restaurant", checked=False))["reason"], "Irish-sounding name (not checked)")
+        for read in (self.stored("pub"), self.stored("bar")):
+            self.assertEqual(app.compute_guinness_status(read)["reason"], "Irish-sounding name only: its website was read and doesn't mention Guinness")
 
 
 class HostNotFoundTests(unittest.TestCase):

@@ -243,7 +243,7 @@ class BundledDataTests(unittest.TestCase):
                 with self.subTest(venue=v["name"]):
                     self.assertEqual(v["guinnessSummary"]["status"], "likely_serves")
                     self.assertEqual(v["guinnessSummary"]["statusLabel"], "Possible")
-                    self.assertRegex(v["guinnessSummary"]["reason"], r"not checked|not clearly on a menu")
+                    self.assertRegex(v["guinnessSummary"]["reason"], r"not checked|not clearly on a menu|its website was read and doesn't mention")  # a guess says it is one
 
     def test_regression_every_scanned_price_is_printed_after_guinness_in_the_snippets(self):
         for v in self.venues:
@@ -317,3 +317,36 @@ class ScanFailureTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReadSiteWordingTests(unittest.TestCase):
+    """Owner review (2026-12): The Green Harp read "Possible", "The website was read: no Guinness text found." and "Irish-sounding name (not checked)"
+    on one card, which contradicts itself. When the site was read, the reason says so and says what the status rests on."""
+
+    NOTE = "The website was read: no Guinness text found."
+
+    def venue(self, kind, checked):
+        return {"id": "ch-ov-9", "name": "The Green Harp", "category": "pub", "address": "x", "lat": 46.9, "lng": 7.5, "website": "http://x.example",
+                "tagCheck": {"kind": kind, "text": evidence.TAG_TEXT[kind]},
+                "menuCheck": {"checked": checked, "lastChecked": "2026-12-01" if checked else None, "foundOnMenu": False, "typesFound": [], "extractedPrice": None,
+                              "snippets": [self.NOTE] if checked else []}}
+
+    def reason(self, kind, checked):
+        s = app.compute_guinness_status(self.venue(kind, checked))
+        self.assertEqual((s["status"], s["statusLabel"]), ("likely_serves", "Possible"))
+        return s["reason"]
+
+    def test_a_read_site_that_says_nothing_is_part_of_the_reason(self):
+        self.assertEqual(self.reason(evidence.TAG_NAME, True), "Irish-sounding name only: its website was read and doesn't mention Guinness")
+        self.assertEqual(self.reason(evidence.TAG_STARTER, True), "On our list of Irish pubs only: its website was read and doesn't mention Guinness")
+        self.assertEqual(self.reason(evidence.TAG_OSM, True), "OpenStreetMap lists Guinness here, but its website was read and doesn't mention it")
+
+    def test_an_unread_site_keeps_the_old_wording(self):
+        self.assertEqual(self.reason(evidence.TAG_NAME, False), "Irish-sounding name (not checked)")
+        self.assertEqual(self.reason(evidence.TAG_STARTER, False), "On our list of Irish pubs (not checked)")
+        self.assertEqual(self.reason(evidence.TAG_OSM, False), "OpenStreetMap lists Guinness here (not checked)")
+
+    def test_a_site_that_only_hints_at_guinness_keeps_its_own_wording(self):
+        v = self.venue(evidence.TAG_WEB, True)
+        v["menuCheck"]["snippets"] = ["Try our Guinness IPA"]
+        self.assertEqual(app.compute_guinness_status(v)["reason"], "Its website mentions Guinness (not clearly on a menu)")

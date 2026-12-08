@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createMarkerSvgDataUrl } from './PintIcon.jsx';
+import { clusterVenues, CLUSTER_MAX_ZOOM } from '../cluster.js';
 import { markerSize } from '../layout.js';
 import { createSingleClickHandler } from '../mapClick.js';
 
@@ -64,6 +65,8 @@ export function MapCanvas({
   onViewChangeRef.current = onViewChange;
   // A flight to a venue the visitor just picked must not rewrite the list (it would shrink to that neighbourhood).
   const quietMoveRef = useRef(false);
+  // The map's zoom, so pins regroup into numbered clusters (and split again) as the visitor zooms.
+  const [mapZoom, setMapZoom] = useState(null);
   const [googleSdkReady, setGoogleSdkReady] = useState(false);
   const [googleSdkError, setGoogleSdkError] = useState(null);
 
@@ -225,7 +228,9 @@ export function MapCanvas({
         onViewChangeRef.current?.({ north: b.getNorth(), south: b.getSouth(), east: b.getEast(), west: b.getWest(), center: { lat: c.lat, lng: c.lng } });
       };
       map.on('moveend', reportView);
+      map.on('zoomend', () => setMapZoom(map.getZoom()));
       leafletMapRef.current = map;
+      setMapZoom(map.getZoom());
       reportView();
     } else if (!(userLocation && radiusKm)) {
       // (With Near me on, the map frames the visitor's radius instead; see the effect below.)
@@ -244,8 +249,31 @@ export function MapCanvas({
     leafletMarkersRef.current.forEach((m) => m.remove());
     leafletMarkersRef.current = [];
 
-    venues.forEach((venue) => {
-      if (typeof venue.lat !== 'number' || typeof venue.lng !== 'number') return;
+    // Far out, nearby venues are grouped into one numbered marker (otherwise 300 pins cover each other); zoom in and they split.
+    // The selected venue is always drawn on its own.
+    const keepSingle = new Set(selectedVenue ? [selectedVenue.id] : []);
+    const items = clusterVenues(venues, mapZoom ?? map.getZoom(), { keepSingle });
+
+    items.forEach((item) => {
+      if (item.type === 'cluster') {
+        const size = item.count >= 100 ? 58 : item.count >= 10 ? 50 : 44;
+        const marker = window.L.marker([item.lat, item.lng], {
+          icon: window.L.divIcon({
+            className: 'pin-cluster-wrap',
+            html: `<div class="pin-cluster pin-cluster-${item.status}"><span>${item.count}</span></div>`,
+            iconSize: [size, size],
+            iconAnchor: [size / 2, size / 2],
+          }),
+          title: `${item.count} venues: zoom in`,
+          keyboard: true,
+        }).addTo(map);
+        marker.on('click', () => {
+          map.fitBounds(window.L.latLngBounds(item.venues.map((m) => [m.lat, m.lng])), { padding: [48, 48], maxZoom: CLUSTER_MAX_ZOOM });
+        });
+        leafletMarkersRef.current.push(marker);
+        return;
+      }
+      const venue = item.venue;
       const isSelected = selectedVenue?.id === venue.id;
       const status = venue.guinnessSummary?.status || 'unverified';
       const iconUrl = createMarkerSvgDataUrl(status, isSelected);
@@ -270,7 +298,7 @@ export function MapCanvas({
 
       leafletMarkersRef.current.push(marker);
     });
-  }, [venues, selectedVenue, googleApiKey, googleSdkReady]);
+  }, [venues, selectedVenue, mapZoom, googleApiKey, googleSdkReady]);
 
   // Near me: the visitor's position and the chosen radius, framed on the map (OpenStreetMap map only).
   useEffect(() => {

@@ -1763,14 +1763,22 @@ def compute_guinness_status(venue):
         return possible("Mentioned in a Google review", max(55, confidence), known_format)
     if crowd_confirmed == 1:
         return possible("Reported by 1 visitor", max(55, confidence), known_format)
+    # When the venue's website was read and says nothing, the reason says so (a card must not read "website was read, no Guinness text" next to
+    # "(not checked)"): the status then rests on the guess alone.
     if tag == evidence.TAG_OSM:
-        return possible("OpenStreetMap lists Guinness here (not checked)", 50)
+        return possible(
+            "OpenStreetMap lists Guinness here, but its website was read and doesn't mention it" if menu_checked
+            else "OpenStreetMap lists Guinness here (not checked)", 50)
     if tag == evidence.TAG_WEB:
         return possible("Its website mentions Guinness (not clearly on a menu)", 45)
     if tag == evidence.TAG_NAME:
-        return possible("Irish-sounding name (not checked)", 35)
+        return possible(
+            "Irish-sounding name only: its website was read and doesn't mention Guinness" if menu_checked
+            else "Irish-sounding name (not checked)", 35)
     if tag == evidence.TAG_STARTER:
-        return possible("On our list of Irish pubs (not checked)", 35)
+        return possible(
+            "On our list of Irish pubs only: its website was read and doesn't mention Guinness" if menu_checked
+            else "On our list of Irish pubs (not checked)", 35)
 
     return {
         "status": "unverified",

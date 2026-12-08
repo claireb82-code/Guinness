@@ -18,6 +18,7 @@ import { PintIcon, formatCategoryLabel } from './components/PintIcon.jsx';
 import { priceDisplay } from './price.js';
 import { isAdvanced } from './advanced.js';
 import { readPromptHidden, writePromptHidden } from './addPrompt.js';
+import { orderVenues } from './order.js';
 import { RADII_KM, DEFAULT_RADIUS_KM, distanceKm, formatDistance, formatRadius, inView, nearest, pickRadius, locationErrorMessage } from './geo.js';
 import { readNearMePref, writeNearMePref } from './nearMePref.js';
 import { MapCanvas } from './components/MapCanvas.jsx';
@@ -443,7 +444,7 @@ export default function App() {
     [venues, nearMeActive, userLocation]
   );
 
-  // Pins: every venue that passes the filters. The list: those the map is showing right now, nearest the centre of the map first,
+  // Pins: every venue that passes the filters. The list: those the map is showing right now, Confirmed first and then nearest the centre of the map,
   // so it follows the visitor as they pan and zoom (the radius buttons only move the map).
   const mapVenues = useMemo(
     () => venues.filter((v) => matchesFilters(v, guinnessFilter)),
@@ -451,8 +452,8 @@ export default function App() {
   );
   const filteredVenues = useMemo(() => {
     const visible = mapVenues.filter((v) => inView(v, mapView));
-    if (!mapView) return visible;
-    return [...visible].sort((a, b) => distanceKm(mapView.center, a) - distanceKm(mapView.center, b));
+    // Best-evidenced first (Confirmed, then Possible, ...), and inside each status the nearest the centre of the map.
+    return orderVenues(visible, mapView ? mapView.center : null);
   }, [mapVenues, mapView]);
 
   // When nothing is in view: the closest venue that would match (from the visitor if known, else from the middle of the map).
