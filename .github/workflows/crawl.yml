@@ -1,8 +1,12 @@
 name: Crawl venue websites
 
 # Reads the websites of Swiss venues (from OpenStreetMap, plus Overture Maps websites) looking for Guinness, and pushes the result
-# to a branch named data/crawl-<date>. It does NOT open the pull request itself: a pull request created by this workflow would
-# not run the test checks that protect `main`. Open the PR from that branch (the run summary says which) so CI runs on it.
+# to a branch named data/crawl-<date>, then opens a pull request into main whose description says what changed (scripts/crawl_summary.py):
+# venues added, venues no longer found (and whether that looks right), and anything doubtful. The PR is a draft when something needs a
+# look. Pushes and pull requests made with this workflow's own token do not start other workflows, so it starts the tests itself.
+#
+# If the repository forbids Actions from creating pull requests (Settings -> Actions -> General -> Workflow permissions), the branch is
+# still pushed and the run summary says so: open the PR from the branch by hand.
 #
 # Run it by hand (Actions -> "Crawl venue websites" -> Run workflow) or let the monthly schedule do it.
 
@@ -18,6 +22,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write   # open the pull request
+  actions: write         # start the tests for it (gh workflow run)
 
 jobs:
   crawl:
@@ -51,4 +57,25 @@ jobs:
           git add server/data/swiss_crawl_results.json
           git commit -m "Update website crawl results ($(date -u +%F))"
           git push origin "$BRANCH"
-          echo "Pushed branch \`$BRANCH\`. Open a pull request from it into main." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Pushed branch \`$BRANCH\`." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+        id: push
+      - name: Open a pull request with a summary of what changed
+        if: steps.push.outputs.branch != ''
+        continue-on-error: true   # the branch is already pushed; a refused pull request must not fail the run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.push.outputs.branch }}
+        run: |
+          python3 scripts/crawl_summary.py --old "$RUNNER_TEMP/previous_results.json" --new server/data/swiss_crawl_results.json \
+            --out "$RUNNER_TEMP/summary.md" --github-output "$RUNNER_TEMP/summary.out"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          # draft= comes from the summary: a draft when something looks doubtful or a removal had real evidence
+          DRAFT=$(grep '^draft=' "$RUNNER_TEMP/summary.out" | cut -d= -f2)
+          if ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Website crawl results ($(date -u +%F))" -f head="$BRANCH" -f base=main \
+               -F draft="${DRAFT:-true}" -F body=@"$RUNNER_TEMP/summary.md" --jq .html_url | tee -a "$GITHUB_STEP_SUMMARY"; then
+            echo "::warning::Could not open the pull request (Settings -> Actions -> General -> allow Actions to create pull requests). Open one from branch $BRANCH."
+            echo "Could not open a pull request. Open one from branch \`$BRANCH\` into main." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          gh workflow run test.yml --ref "$BRANCH"

@@ -3,6 +3,7 @@ name: Tests
 on:
   push:
   pull_request:
+  workflow_dispatch:   # the monthly crawl starts it for its pull request (a push made with the workflow's own token does not trigger it)
 
 jobs:
   unit:

@@ -29,6 +29,37 @@ class CiWorkflowTests(unittest.TestCase):
         self.assertLess(text.index("install-deps"), text.index("npm run test:e2e"))
 
 
+class CrawlWorkflowTests(unittest.TestCase):
+    """The monthly crawl opens a pull request with a summary. A pull request made with the workflow's own token does not start the
+    test workflow by itself, so the crawl starts it explicitly (hence workflow_dispatch and actions: write)."""
+
+    def read(self, name):
+        with open(os.path.join(ROOT, ".github", "workflows", name), encoding="utf-8") as f:
+            return f.read()
+
+    def test_crawl_opens_a_pull_request_with_the_summary(self):
+        text = self.read("crawl.yml")
+        self.assertRegex(text, r"pull-requests:\s*write")
+        self.assertRegex(text, r"actions:\s*write")
+        self.assertIn("scripts/crawl_summary.py", text)
+        self.assertRegex(text, r"repos/\$GITHUB_REPOSITORY/pulls")
+        self.assertNotIn("does NOT open the pull request", text)
+
+    def test_a_failed_pull_request_does_not_lose_the_pushed_branch(self):
+        """If the repository forbids Actions from creating pull requests the branch must stay and the run must still succeed."""
+        text = self.read("crawl.yml")
+        step = text[text.index("Open a pull request"):]
+        self.assertIn("continue-on-error: true", step)
+        self.assertLess(text.index("git push origin"), text.index("Open a pull request"))
+
+    def test_the_test_workflow_can_be_started_for_the_crawl_branch(self):
+        self.assertRegex(self.read("test.yml"), r"(?m)^\s+workflow_dispatch:")
+        self.assertRegex(self.read("crawl.yml"), r"gh workflow run test\.yml --ref")
+
+    def test_a_suspicious_crawl_opens_a_draft(self):
+        self.assertRegex(self.read("crawl.yml"), r"draft")
+
+
 class NamingTests(unittest.TestCase):
     def source_files(self):
         for base in ("app_server.py", "guard.py", "overpass.py", "evidence.py", "geocode.py", "storage.py", "api", "src", "public", "scripts"):

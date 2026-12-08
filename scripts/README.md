@@ -31,6 +31,13 @@ Compares a fresh `swiss_crawl_results.json` with the committed one and fails whe
 python3 scripts/check_crawl_result.py --old previous.json --new server/data/swiss_crawl_results.json
 ```
 
+### 1c. [`crawl_summary.py`](crawl_summary.py)
+Writes the description of the pull request the crawl workflow opens: venues added (and why each is listed), venues no longer found (*correct removal* or *check*), venues kept from the previous crawl, and doubts (a Guinness IPA as the only evidence, a dish, a foreign domain, a possible duplicate). Exits 0 always; `--github-output` writes `draft=true|false` for the workflow.
+
+```bash
+python3 scripts/crawl_summary.py --old previous.json --new server/data/swiss_crawl_results.json --out summary.md
+```
+
 ### 2. [`check_google_maps.py`](check_google_maps.py)
 Google Maps hospitality venue checker and importer:
 - Checks bars, pubs, restaurants, cafés, and hotels across Swiss hubs (or via a Google Maps URL / search query / city) using Google Places API v1 and fallback web verification.
