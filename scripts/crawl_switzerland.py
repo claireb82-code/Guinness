@@ -10,7 +10,6 @@ parallel (120 workers) to build a complete nationwide Guinness dataset.
 import argparse
 import concurrent.futures
 import html
-import io
 import json
 import math
 import os
@@ -149,7 +148,7 @@ def fetch_swiss_osm_dataset():
     all_elements = []
     census_counts = {"pub": 0, "bar": 0, "restaurant": 0, "hotel": 0}
 
-    print(f"[OSM.CH] Scanning all 12 Swiss Regional Tiles across 26 Cantons via overpass.osm.ch...", flush=True)
+    print("[OSM.CH] Scanning all 12 Swiss Regional Tiles across 26 Cantons via overpass.osm.ch...", flush=True)
     for idx, (reg_id, label, bbox) in enumerate(SWISS_REGIONAL_TILES, 1):
         # Fast tile query: counts of all restaurants/hotels + full tags of pubs/bars/biergartens & websites
         q_tile = f"""[out:json][timeout:15];
@@ -460,7 +459,7 @@ def _pdf_candidates(body, base_url):
     return [(u, drinks[u]) for u in found]
 
 
-def find_pdf_menu_links(body, base_url):
+def find_pdf_menu_links(body, base_url):  # the documented, tested selection rule (two at most); scan_venue_website uses _pdf_candidates for the drinks flag
     """Up to two PDF links on the same site whose address or link text says drinks / menu / karte / carte (drinks lists first)."""
     return [u for u, _ in _pdf_candidates(body, base_url)][:MAX_PDFS_PER_SITE]
 

@@ -1,6 +1,6 @@
 // Owner-only controls (scanning every menu at once, the Google key / data-mode dialog) are hidden from visitors. Open the
 // app once with ?advanced=1 to show them in this browser (it is remembered), and with ?advanced=0 to hide them again.
-export const ADVANCED_KEY = 'guinness.advanced';
+const ADVANCED_KEY = 'guinness.advanced';
 
 export function isAdvanced(win = typeof window === 'undefined' ? null : window) {
   if (!win) return false;
