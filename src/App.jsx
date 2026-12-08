@@ -70,6 +70,7 @@ export default function App() {
   const [mapView, setMapView] = useState(null);
   const handleViewChange = useCallback((view) => setMapView(view), []);
   const [locating, setLocating] = useState(false);
+  const [locatingSlow, setLocatingSlow] = useState(false); // still waiting after a few seconds: say why
   const [locationError, setLocationError] = useState('');
   // Near me is on by default: on load we quietly ask for the position (see the effects below). Only the visitor's
   // on/off + radius preference is remembered, never the location. Anything the visitor picks themselves wins.
@@ -197,29 +198,45 @@ export default function App() {
       );
     });
 
-  // Default Near me, step 1: on load, quietly ask for the position - unless the visitor switched Near me off last
-  // time or the browser already says no. No error is shown if it fails: the app just stays on "Anywhere".
+  // Default Near me, step 1: on load, ask for the position - unless the visitor switched Near me off last time or the
+  // browser already says no. A *refusal* is silent (no nagging), but a lookup that fails or takes too long is said out
+  // loud with a Try again button: staying silent made a slow browser look like a broken app. A recent cached fix is
+  // accepted (instant) and a first fix gets 15 s; the list is usable the whole time, so waiting blocks nothing.
+  const autoLocate = () => {
+    setLocationError('');
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLocating(false);
+        if (userChoseRef.current) return;
+        setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setAutoPending(true);
+      },
+      (err) => {
+        setLocating(false);
+        if (!userChoseRef.current && err?.code !== 1) setLocationError(locationErrorMessage(err));
+      },
+      { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
+    );
+  };
   useEffect(() => {
     if (autoStartedRef.current) return;
     autoStartedRef.current = true;
     if (nearMePrefRef.current.mode === 'off' || !navigator.geolocation) return;
-    const ask = () => {
-      setLocating(true);
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          setLocating(false);
-          if (userChoseRef.current) return;
-          setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-          setAutoPending(true);
-        },
-        () => setLocating(false),
-        { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
-      );
-    };
     const permissions = navigator.permissions?.query ? navigator.permissions.query({ name: 'geolocation' }) : null;
-    if (!permissions) return ask();
-    permissions.then((p) => (p.state === 'denied' ? undefined : ask()), ask);
+    if (!permissions) return autoLocate();
+    permissions.then((p) => (p.state === 'denied' ? undefined : autoLocate()), autoLocate);
   }, []);
+
+  // Locating for more than a few seconds is usually the browser waiting for the visitor's permission (or a slow fix).
+  useEffect(() => {
+    if (!locating) {
+      setLocatingSlow(false);
+      return undefined;
+    }
+    const timer = setTimeout(() => setLocatingSlow(true), 6000);
+    return () => clearTimeout(timer);
+  }, [locating]);
 
   // Step 2: once the venues are in, start at the saved radius (default 500 m) and widen until something is in range.
   // Venues that the current type/search/Guinness filters hide don't count, so the list is never empty on arrival.
@@ -648,10 +665,19 @@ export default function App() {
               📍 {formatRadius(km)}
             </button>
           ))}
-          {locating && <span className="near-status" role="status">Locating you…</span>}
+          {locating && (
+            <span className="near-status" role="status">
+              {locatingSlow ? 'Still locating you… (your browser may be waiting for your permission)' : 'Locating you…'}
+            </span>
+          )}
           {locationError && (
             <span className="near-error" role="alert">
               {locationError}
+              {!/permission was denied|https/i.test(locationError) && (
+                <button type="button" className="near-retry" onClick={() => { userChoseRef.current = false; autoLocate(); }}>
+                  Try again
+                </button>
+              )}
             </span>
           )}
           {nearMeNotice && (
