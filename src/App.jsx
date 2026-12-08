@@ -500,7 +500,7 @@ export default function App() {
         <div className="brand-group">
           <PintIcon size={36} status="confirmed_draught" />
           <div>
-            <div className="brand-title">
+            <h1 className="brand-title">
               Guinness Guide
               <span
                 style={{
@@ -516,7 +516,7 @@ export default function App() {
               >
                 🇨🇭 SWITZERLAND
               </span>
-            </div>
+            </h1>
             <div className="brand-subtitle">
               Swiss Hotels · Bars · Pubs · Restaurants — Guinness Menu Radar
             </div>
