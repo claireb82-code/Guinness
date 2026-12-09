@@ -78,3 +78,54 @@ test('phone: the city row is still one swipeable line (no wrapping), as before',
   assert.equal(m.overflowX, 'auto');
   await context.close();
 });
+
+// Owner review 2026-12-09: "the Near Me filter seems to not be next to All Switzerland". It was the LAST button of the city row, after
+// Alps & Ticino: on a phone it sat ~1,400 px from the left of a 390 px screen (a swipe away, easy to miss), on desktop it wrapped to the end.
+// It belongs right after "All Switzerland", the way you read the row: everywhere, near you, then each city.
+const nearMeBesideAll = (page) =>
+  page.evaluate(() => {
+    const pills = [...document.querySelectorAll('.city-pills .filter-pill, .city-pills button')];
+    const all = pills.find((p) => /All Switzerland/i.test(p.textContent));
+    const near = pills.find((p) => /Near Me/i.test(p.textContent));
+    const a = all.getBoundingClientRect();
+    const n = near.getBoundingClientRect();
+    return {
+      order: pills.map((p) => p.textContent.trim()),
+      nearIndexAfterAll: pills.indexOf(near) - pills.indexOf(all),
+      sameLine: Math.abs(a.top - n.top) < 4,
+      gap: Math.round(n.left - a.right),
+      nearRight: Math.round(n.right),
+      viewport: innerWidth,
+    };
+  });
+
+for (const width of [1920, 1440, 1100, 820]) {
+  test(`regression: desktop ${width} px: Near Me sits directly after All Switzerland on the same line`, { skip: skip() }, async () => {
+    const { page, context } = await open({ viewport: { width, height: 800 } });
+    const m = await nearMeBesideAll(page);
+    assert.equal(m.nearIndexAfterAll, 1, `the order is ${m.order}`);
+    assert.equal(m.sameLine, true, 'on the same line as All Switzerland');
+    assert.ok(m.gap >= 0 && m.gap <= 16, `touching distance, not a row away: gap ${m.gap} px`);
+    await context.close();
+  });
+}
+
+test('regression: phone: Near Me is on screen at the start of the row, with no swiping', { skip: skip() }, async () => {
+  const { page, context } = await open({ ...pw.devices['iPhone 13'] });
+  const m = await nearMeBesideAll(page);
+  assert.equal(m.nearIndexAfterAll, 1, `the order is ${m.order}`);
+  assert.ok(m.nearRight <= m.viewport, `Near Me must be visible without scrolling: right edge ${m.nearRight} px of ${m.viewport}`);
+  await context.close();
+});
+
+test('regression: standalone page: Near Me is the button right after All Switzerland too', { skip: skip() }, async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  await routeOffline(page);
+  await page.goto(`${app.standalone}/`);
+  await page.waitForSelector('.city-pills button', { timeout: 20000 });
+  const m = await nearMeBesideAll(page);
+  assert.equal(m.nearIndexAfterAll, 1, `the order is ${m.order}`);
+  assert.equal(m.sameLine, true);
+  await context.close();
+});

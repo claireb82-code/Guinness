@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { Fragment, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   Search,
   MapPin,
@@ -509,6 +509,19 @@ export default function App() {
     return { total: pool.length, confirmed, likely, onMenuCount };
   }, [venues, categoryFilter, searchQuery, mapView]);
 
+  // Near Me sits right after "All Switzerland" (the first city): everywhere, near you, then each city.
+  const nearMeButton = (
+      <button
+        type="button"
+        className="filter-pill"
+        onClick={handleUseMyLocation}
+        aria-pressed={nearbyKm !== null && userLocation !== null}
+        title="Show venues near you, nearest first. Your location stays in your browser."
+      >
+        <Navigation size={12} /> Near Me
+      </button>
+  );
+
   return (
     <div className="app-shell m-ui">
       <div className="foam-accent-bar" />
@@ -544,9 +557,9 @@ export default function App() {
         {/* City Selector + Search Bar */}
         <div className="header-search" style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flex: 1, maxWidth: 640 }}>
           <div className="city-pills" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-            {Object.values(cities).map((c) => (
+            {Object.values(cities).map((c, i) => (
+              <Fragment key={c.id}>
               <button
-                key={c.id}
                 type="button"
                 className={`filter-pill ${activeCity === c.id && mode === 'demo' ? 'active' : ''}`}
                 onClick={() => {
@@ -558,16 +571,9 @@ export default function App() {
               >
                 <MapPin size={12} /> {c.name.split(',')[0]}
               </button>
+              {i === 0 && nearMeButton}
+              </Fragment>
             ))}
-            <button
-              type="button"
-              className="filter-pill"
-              onClick={handleUseMyLocation}
-              aria-pressed={nearbyKm !== null && userLocation !== null}
-              title="Show venues near you, nearest first. Your location stays in your browser."
-            >
-              <Navigation size={12} /> Near Me
-            </button>
           </div>
 
           <div style={{ position: 'relative', flex: 1, minWidth: 180 }}>

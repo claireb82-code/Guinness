@@ -456,14 +456,16 @@
         function renderHeaderAndToolbar() {
           const headerEl = document.getElementById('top-header-mount');
           if (headerEl) {
+            const nearMeButtonHtml = `<button type="button" id="btn-near-me" class="filter-pill" title="Use GPS Location">🧭 Near Me</button>`;
+            // Near Me sits right after "All Switzerland" (the first city): everywhere, near you, then each city.
             const cityButtonsHtml = Object.values(DEFAULT_CITIES)
               .map(
-                (c) => `
+                (c, i) => `
                 <button type="button" data-city="${c.id}" class="filter-pill ${
                   state.activeCity === c.id && state.mode === 'demo' ? 'active' : ''
                 }">
                   📍 ${escapeHtml(c.name.split(',')[0])}
-                </button>`
+                </button>${i === 0 ? nearMeButtonHtml : ''}`
               )
               .join('');
 
@@ -484,7 +486,6 @@
               <div class="header-search" style="display:flex;align-items:center;gap:0.5rem;flex:1;max-width:760px;flex-wrap:wrap;">
                 <div class="city-pills" style="display:flex;align-items:center;gap:0.3rem;flex-wrap:wrap;">
                   ${cityButtonsHtml}
-                  <button type="button" id="btn-near-me" class="filter-pill" title="Use GPS Location">🧭 Near Me</button>
                 </div>
                 <div style="position:relative;flex:1;min-width:190px;">
                   <input
