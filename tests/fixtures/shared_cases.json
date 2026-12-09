@@ -160,11 +160,11 @@
       }
     },
     {
-      "name": "three denials, no support",
+      "name": "two denials, no support",
       "venue": {
         "category": "restaurant",
         "crowdCheck": {
-          "deniedCount": 3
+          "deniedCount": 2
         }
       },
       "expected": {
@@ -192,7 +192,7 @@
       }
     },
     {
-      "name": "menu NOT checked, community says none, two denials",
+      "name": "menu NOT checked, community says none, one denial",
       "venue": {
         "category": "restaurant",
         "menuCheck": {
@@ -200,7 +200,7 @@
         },
         "crowdCheck": {
           "servingFormat": "none",
-          "deniedCount": 2
+          "deniedCount": 1
         }
       },
       "expected": {

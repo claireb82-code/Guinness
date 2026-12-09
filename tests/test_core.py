@@ -10,6 +10,7 @@ import unittest
 from unittest import mock
 
 import app_server as app
+import evidence
 import guard
 import overpass
 from tests.test_api import ApiTestCase
@@ -74,9 +75,19 @@ class ComputeGuinnessStatusTests(unittest.TestCase):
         self.assertEqual((r["status"], r["servingFormat"]), ("unverified", "unknown"))
         self.assertGreaterEqual(r["confidence"], 15)
 
-    def test_three_denials_without_any_support_means_no_guinness(self):
-        r = self.status(crowdCheck={"deniedCount": 3})
+    def test_two_denials_without_any_support_means_no_guinness(self):
+        r = self.status(crowdCheck={"deniedCount": 2})
         self.assertEqual((r["status"], r["servingFormat"]), ("no_guinness", "none"))
+        self.assertEqual(r["reason"], "Visitors say it isn't served")
+
+    def test_regression_one_denial_is_not_enough_to_say_no_guinness(self):
+        """Two reports are the bar (as for confirming); a single visitor must not be able to flip a venue."""
+        r = self.status(crowdCheck={"deniedCount": 1, "servingFormat": "none"})
+        self.assertNotEqual(r["status"], "no_guinness")
+
+    def test_two_confirmations_and_two_denials_are_symmetrical(self):
+        self.assertEqual(evidence.DENIALS_FOR_NO_GUINNESS, evidence.CONFIRMATIONS_FOR_CONFIRMED)
+        self.assertEqual(self.status(crowdCheck={"confirmedCount": 2})["status"], "confirmed_draught")
 
     def test_checked_menu_plus_community_saying_none_means_no_guinness(self):
         r = self.status(menuCheck={"checked": True, "foundOnMenu": False}, crowdCheck={"servingFormat": "none"})
@@ -84,7 +95,7 @@ class ComputeGuinnessStatusTests(unittest.TestCase):
 
     def test_an_unchecked_menu_is_never_reported_as_no(self):
         """'We did not look' must not become 'they do not serve it'."""
-        r = self.status(menuCheck={"checked": False}, crowdCheck={"servingFormat": "none", "deniedCount": 2})
+        r = self.status(menuCheck={"checked": False}, crowdCheck={"servingFormat": "none", "deniedCount": 1})
         self.assertNotEqual(r["status"], "no_guinness")
 
     def test_denials_cannot_override_real_evidence(self):

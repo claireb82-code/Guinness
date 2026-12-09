@@ -45,6 +45,14 @@ class MessageTests(unittest.TestCase):
         for needle in ("Paddy's Pub", "Bahnhofstrasse 1", "Possible", "Denied by 2", "Confirmed by 1", "Murphy's", "ch-ov-123", "excluded_venues.json", "google.com/maps"):
             self.assertIn(needle, text)
 
+    def test_regression_the_message_quotes_the_threshold_the_status_rule_really_uses(self):
+        """The alert once hard-coded its own number; it must follow evidence.DENIALS_FOR_NO_GUINNESS."""
+        import evidence
+        text = alerts.denial_message(VENUE, "report")
+        self.assertIn(f"({evidence.DENIALS_FOR_NO_GUINNESS} denials mark it", text)
+        with mock.patch.object(evidence, "DENIALS_FOR_NO_GUINNESS", 7):
+            self.assertIn("(7 denials mark it", alerts.denial_message(VENUE, "report"))
+
     def test_a_note_is_cut_short_and_cannot_add_lines_or_control_characters(self):
         text = alerts.denial_message(VENUE, "report", "x" * 600 + "\nSECOND\r\n\x00\x07line")
         note_line = next(line for line in text.splitlines() if line.startswith("Visitor note"))

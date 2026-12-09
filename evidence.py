@@ -47,6 +47,11 @@ _PRICE_RE = re.compile(
     r"(?:CHF|SFr\.?|Fr\.?)\s*(\d{1,2}(?:[.,]\d{1,2})?)(?:\.-)?|(\d{1,2}(?:[.,]\d{1,2})?)(?:\.-)?\s*(?:CHF|SFr\.?|Fr\.?)",
     re.I,
 )
+# How many visitor reports settle a venue either way. Two agreeing reports confirm it serves Guinness; two denials (with nothing
+# pointing the other way) mark it "No Guinness found". One report only ever makes it "Possible". Reports are not tied to a person.
+CONFIRMATIONS_FOR_CONFIRMED = 2
+DENIALS_FOR_NO_GUINNESS = 2
+
 PRICE_WINDOW = 70  # characters after the word "Guinness" in which its price is looked for
 
 SYNTHETIC_AUTHORS = frozenset({"Swiss Nationwide Crawler", "Switzerland OSM Directory", "OpenStreetMap Tags"})
