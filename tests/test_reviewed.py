@@ -252,10 +252,19 @@ class OwnerReviewDataTests(unittest.TestCase):
         zug = [v for v in served.values() if "flan" in v["name"].lower() and abs(v["lat"] - 47.172) < 0.01 and abs(v["lng"] - 8.515) < 0.01]
         self.assertEqual(len(zug), 1, [v["name"] for v in zug])
 
-    def test_the_four_duplicates_are_listed_once_under_the_venue_they_duplicate(self):
+    def test_regression_wine_not_la_sarraz_is_one_pin_not_two(self):
+        """"Wine not?" (OpenStreetMap) and "Winenot ?" (Overture) are the same bar: same address and website, 60 m apart in the data.
+        The 2026-12-08 crawl brought both back, giving two pins for one bar."""
+        served = {v["id"]: v for v in app.get_all_combined_venues({})}
+        self.assertNotIn("ch-ov-2106c28c-b302-4034-b7cb-41e4dea2afb7", served, "the misspelled Overture duplicate")
+        self.assertIn("ch-node-12003204070", served)
+        la_sarraz = [v for v in served.values() if "wine" in v["name"].lower() and abs(v["lat"] - 46.654) < 0.01 and abs(v["lng"] - 6.509) < 0.01]
+        self.assertEqual(len(la_sarraz), 1, [v["name"] for v in la_sarraz])
+
+    def test_the_five_duplicates_are_listed_once_under_the_venue_they_duplicate(self):
         with open(os.path.join(ROOT, "server", "data", "excluded_venues.json"), encoding="utf-8") as f:
             dups = json.load(f)["duplicates"]
-        self.assertEqual(sorted(d["name"] for d in dups), ["Brian's Irish Bar", "Flangans", "MFG", "Shamrock Irish Pub"])
+        self.assertEqual(sorted(d["name"] for d in dups), ["Brian's Irish Bar", "Flangans", "MFG", "Shamrock Irish Pub", "Winenot ?"])
         served = {v["id"] for v in app.get_all_combined_venues({})}
         for d in dups:
             self.assertNotIn(d["id"], served, d["name"])

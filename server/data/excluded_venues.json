@@ -148,6 +148,14 @@
       "reason": "OpenStreetMap's misspelled entry for Flanagan's Irish Pub Zug, 8 m from it.",
       "lat": 47.17213,
       "lng": 8.51502
+    },
+    {
+      "id": "ch-ov-2106c28c-b302-4034-b7cb-41e4dea2afb7",
+      "name": "Winenot ?",
+      "duplicateOf": "ch-node-12003204070",
+      "reason": "Overture's misspelled entry for Wine not?, La Sarraz: same address (Chemin des Prés-Morés 4) and website (wine-not.ch).",
+      "lat": 46.65399,
+      "lng": 6.50928
     }
   ]
 }
