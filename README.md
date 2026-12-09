@@ -8,7 +8,7 @@ Live: https://guinness-pi.vercel.app (production deploys from `main`).
 
 - **Honest labels:** *Confirmed (on tap)*, *Confirmed (cans / bottles)*, *Possible*, *No Guinness found*, *Not checked yet*. Only the stout counts; a Guinness IPA, porter or Hop House 13 is not enough on its own.
 - **Map and list:** numbered pin clusters, best-evidenced venues first, a "near me" view, phone-friendly one-pane-at-a-time layout, light and dark maps.
-- **Visitors help:** anyone can confirm or deny Guinness at a venue, say how it is served and the price, or add a venue. Three "no" reports mark a venue *No Guinness found*, and the owner gets an alert so a wrong entry can be taken off the list.
+- **Visitors help:** anyone can confirm or deny Guinness at a venue, say how it is served and the price, or add a venue. Two "yes" reports confirm it and two "no" reports mark a venue *No Guinness found*, and the owner gets an alert so a wrong entry can be taken off the list.
 - **Installable:** works as a home-screen app on phones.
 
 The full feature list is in [docs/features.md](docs/features.md).

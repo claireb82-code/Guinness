@@ -34,7 +34,7 @@ Over-limit requests get `429` with a `Retry-After` header; both UIs show the mes
 
 ### Alerts when a visitor says no Guinness
 
-When a visitor reports that a venue does **not** serve Guinness (the "Tell us what you saw" form, or adding a venue as not served), the owner gets a message, so they can decide whether the venue should come off the list. Nothing is removed automatically: three denials already turn a venue into "No Guinness found" on the map, and taking it off altogether is done by adding its id to `server/data/excluded_venues.json`.
+When a visitor reports that a venue does **not** serve Guinness (the "Tell us what you saw" form, or adding a venue as not served), the owner gets a message, so they can decide whether the venue should come off the list. Nothing is removed automatically: two denials already turn a venue into "No Guinness found" on the map, and taking it off altogether is done by adding its id to `server/data/excluded_venues.json`.
 
 The message says what was reported, the venue's status now, how many visitors have denied or confirmed it, the visitor's note (cut to 200 characters, one line), the venue id to put in the exclusion list, and a map link. It contains nothing about the visitor.
 

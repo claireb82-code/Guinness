@@ -1696,7 +1696,7 @@ def compute_guinness_status(venue):
     """How sure are we that a venue serves Guinness, and on what evidence.
 
     Confirmed needs real evidence: a website that says so (with serving wording), two visitor reports, or
-    five Google review mentions. One mention, one report, an OpenStreetMap tag or an Irish-sounding name
+    five Google review mentions. Two visitor denials (and nothing pointing the other way) make it "No Guinness found". One mention, one report, an OpenStreetMap tag or an Irish-sounding name
     only make a venue "likely". Each label says which of those it is, so a guess never reads as a fact.
     """
     menu = venue.get("menuCheck") or {}
@@ -1724,8 +1724,8 @@ def compute_guinness_status(venue):
 
     # Negative: only when nothing points the other way. A website that does not mention Guinness is not proof
     # that none is served, so that case says exactly that and stays at modest confidence.
-    if not menu_found and crowd_confirmed == 0 and review_mentions == 0 and not tag and (crowd_denied >= 3 or menu_checked):
-        reported = crowd_denied >= 3
+    if not menu_found and crowd_confirmed == 0 and review_mentions == 0 and not tag and (crowd_denied >= evidence.DENIALS_FOR_NO_GUINNESS or menu_checked):
+        reported = crowd_denied >= evidence.DENIALS_FOR_NO_GUINNESS
         return {
             "status": "no_guinness",
             "statusLabel": "No Guinness found",
@@ -1744,7 +1744,7 @@ def compute_guinness_status(venue):
     confidence = min(99, int(round(score)))
 
     # Wording shown to visitors: a short tier ("Confirmed", "Possible", ...) and, separately, the reason.
-    if menu_found or crowd_confirmed >= 2 or review_mentions >= 5:
+    if menu_found or crowd_confirmed >= evidence.CONFIRMATIONS_FOR_CONFIRMED or review_mentions >= 5:
         if known_format == "cans_bottles":
             status, label = "cans_or_bottles", "Confirmed (cans / bottles)"
             reason = "Its website says cans or bottles" if menu_found and menu_says_cans else "Visitors report cans or bottles"
@@ -1760,7 +1760,7 @@ def compute_guinness_status(venue):
             status, label = "confirmed_draught", "Confirmed"
             reason = (
                 "Its website mentions Guinness" if menu_found
-                else "Reported by several visitors" if crowd_confirmed >= 2
+                else "Reported by several visitors" if crowd_confirmed >= evidence.CONFIRMATIONS_FOR_CONFIRMED
                 else "Mentioned in several Google reviews"
             )
         return {"status": status, "statusLabel": label, "reason": reason, "confidence": max(78, confidence), "servingFormat": known_format}

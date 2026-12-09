@@ -1,7 +1,7 @@
 """
 Tell the site owner when a visitor says a venue does NOT serve Guinness, so the owner can decide whether it should come off the list.
 
-Nothing is removed automatically: three denials already turn a venue into "No Guinness found" on the map, but taking it off the list
+Nothing is removed automatically: two denials already turn a venue into "No Guinness found" on the map, but taking it off the list
 altogether (``server/data/excluded_venues.json``) is the owner's call. The alert says what was reported, what the venue's status is now,
 how many visitors have denied or confirmed it, and how to remove it.
 
@@ -25,13 +25,13 @@ import urllib.parse
 import urllib.request
 from collections import deque
 
+import evidence
 import guard
 
 WEBHOOK_ENV = "ALERT_WEBHOOK_URL"
 MAX_PER_HOUR = 30
 SEND_TIMEOUT = 4  # seconds
 NOTE_MAX = 200
-DENIALS_THAT_FLIP_THE_STATUS = 3  # see compute_guinness_status in app_server.py
 
 _sent = deque()  # when each alert went out (this process only)
 
@@ -76,7 +76,7 @@ def denial_message(venue, kind, note=None):
         lines.append(f"Status now: {summary['statusLabel']}{reason}")
     lines.append(
         f"Denied by {int(crowd.get('deniedCount') or 0)} · Confirmed by {int(crowd.get('confirmedCount') or 0)} visitors "
-        f"({DENIALS_THAT_FLIP_THE_STATUS} denials mark it \"No Guinness found\")"
+        f"({evidence.DENIALS_FOR_NO_GUINNESS} denials mark it \"No Guinness found\")"
     )
     note = _one_line(note, NOTE_MAX)
     if note:
