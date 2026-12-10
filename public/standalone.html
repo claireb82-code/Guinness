@@ -536,21 +536,48 @@
                   alert('Geolocation is not supported in this browser.');
                   return;
                 }
-                navigator.geolocation.getCurrentPosition(
-                  (pos) => {
-                    state.mapCenter = {
-                      lat: pos.coords.latitude,
-                      lng: pos.coords.longitude,
-                      zoom: 14,
-                    };
-                    if (leafletMap) {
-                      leafletMap.flyTo([state.mapCenter.lat, state.mapCenter.lng], 14, { duration: 0.8 });
-                    }
-                    state.mode = state.googleApiKey ? 'live' : 'osm';
-                    loadVenues();
-                  },
-                  () => alert('Could not get GPS location. Check browser location permissions.')
-                );
+                // Same approach as the React app (src/geo.js requestPosition): one short lookup, and if it fails for any reason
+                // except a refusal, listen for the first fix a while longer (what Google Maps does), then stop listening.
+                const geo = navigator.geolocation;
+                const tries = [];
+                const opts = (timeout) => ({ enableHighAccuracy: false, timeout, maximumAge: 300000 });
+                const words = { 1: 'permission denied', 2: 'unavailable', 3: 'timed out' };
+                const note = (method, err, t0) =>
+                  tries.push(`${method}: ${words[err && err.code] || 'error'} after ${((Date.now() - t0) / 1000).toFixed(1)} s${err && err.message ? ' (' + String(err.message).slice(0, 140) + ')' : ''}`);
+                const found = (pos) => {
+                  state.mapCenter = { lat: pos.coords.latitude, lng: pos.coords.longitude, zoom: 14 };
+                  if (leafletMap) {
+                    leafletMap.flyTo([state.mapCenter.lat, state.mapCenter.lng], 14, { duration: 0.8 });
+                  }
+                  state.mode = state.googleApiKey ? 'live' : 'osm';
+                  loadVenues();
+                };
+                const giveUp = (err) =>
+                  alert(
+                    (err && err.code === 1
+                      ? 'Location permission was denied. Allow location access in your browser settings.'
+                      : 'Could not get your location. Please try again.') + (tries.length ? '\n\n' + tries.join(' · ') : '')
+                  );
+                const t0 = Date.now();
+                geo.getCurrentPosition(found, (err) => {
+                  note('getCurrentPosition', err, t0);
+                  if (err && err.code === 1) return giveUp(err);
+                  const t1 = Date.now();
+                  let done = false;
+                  let id = null;
+                  const finish = (fn) => {
+                    if (done) return;
+                    done = true;
+                    if (id != null) geo.clearWatch(id);
+                    fn();
+                  };
+                  id = geo.watchPosition(
+                    (pos) => finish(() => found(pos)),
+                    (e) => finish(() => { note('watchPosition', e, t1); giveUp(e); }),
+                    opts(15000)
+                  );
+                  if (done) geo.clearWatch(id);
+                }, opts(8000));
               });
             }
 

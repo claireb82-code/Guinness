@@ -20,7 +20,7 @@ import { isAdvanced } from './advanced.js';
 import { readPromptHidden, writePromptHidden } from './addPrompt.js';
 import { orderVenues } from './order.js';
 import { isPhoneLayout } from './layout.js';
-import { RADII_KM, DEFAULT_RADIUS_KM, distanceKm, formatDistance, formatRadius, inView, nearest, pickRadius, locationErrorMessage } from './geo.js';
+import { RADII_KM, DEFAULT_RADIUS_KM, distanceKm, formatDistance, formatRadius, inView, nearest, pickRadius, locationErrorMessage, requestPosition, describeLocationAttempts } from './geo.js';
 import { readNearMePref, writeNearMePref } from './nearMePref.js';
 import { MapCanvas } from './components/MapCanvas.jsx';
 import { VenueDetailPanel } from './components/VenueDetailPanel.jsx';
@@ -72,6 +72,7 @@ export default function App() {
   const [locating, setLocating] = useState(false);
   const [locatingSlow, setLocatingSlow] = useState(false); // still waiting after a few seconds: say why
   const [locationError, setLocationError] = useState('');
+  const [locationDetails, setLocationDetails] = useState(''); // what the browser said, to pass on when Try again does not help
   // Near me is on by default: on load we quietly ask for the position (see the effects below). Only the visitor's
   // on/off + radius preference is remembered, never the location. Anything the visitor picks themselves wins.
   const [nearAuto, setNearAuto] = useState(false); // near me was switched on automatically (not by a click)
@@ -170,31 +171,44 @@ export default function App() {
     localStorage.setItem('stoutscout_gmaps_key', newKey);
   };
 
-  // One-shot position request (no watching: it would drain the battery). Resolves { loc } or { error }.
+  // What the page can say about why a lookup failed: what each try returned, the permission state and whether the tab was visible.
+  const explainLocationFailure = async (err) => {
+    let permission;
+    try {
+      permission = navigator.permissions?.query ? (await navigator.permissions.query({ name: 'geolocation' })).state : undefined;
+    } catch {
+      permission = undefined;
+    }
+    return describeLocationAttempts(err, { permission, visibility: typeof document !== 'undefined' ? document.visibilityState : undefined });
+  };
+
+  // One position request (it listens briefly for a slow fix, then stops: watching would drain the battery). Resolves { loc } or { error, details }.
   const locateMe = () =>
     new Promise((resolve) => {
       setLocationError('');
+      setLocationDetails('');
       if (!navigator.geolocation) {
         const error = locationErrorMessage();
         setLocationError(error);
-        resolve({ error });
+        resolve({ error, details: '' });
         return;
       }
       setLocating(true);
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
+      requestPosition(navigator.geolocation).then(
+        ({ pos }) => {
           const loc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
           setUserLocation(loc);
           setLocating(false);
           resolve({ loc });
         },
-        (err) => {
+        async (err) => {
           const error = locationErrorMessage(err);
+          const details = await explainLocationFailure(err);
           setLocationError(error);
+          setLocationDetails(details);
           setLocating(false);
-          resolve({ error });
-        },
-        { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+          resolve({ error, details });
+        }
       );
     });
 
@@ -204,19 +218,22 @@ export default function App() {
   // accepted (instant) and a first fix gets 15 s; the list is usable the whole time, so waiting blocks nothing.
   const autoLocate = () => {
     setLocationError('');
+    setLocationDetails('');
     setLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
+    requestPosition(navigator.geolocation).then(
+      ({ pos }) => {
         setLocating(false);
         if (userChoseRef.current) return;
         setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude });
         setAutoPending(true);
       },
-      (err) => {
+      async (err) => {
         setLocating(false);
-        if (!userChoseRef.current && err?.code !== 1) setLocationError(locationErrorMessage(err));
-      },
-      { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
+        if (userChoseRef.current || err?.code === 1) return; // a refusal stays silent
+        const details = await explainLocationFailure(err);
+        setLocationError(locationErrorMessage(err));
+        setLocationDetails(details);
+      }
     );
   };
   useEffect(() => {
@@ -272,6 +289,7 @@ export default function App() {
     if (km === null) {
       setNearbyKm(null);
       setLocationError('');
+      setLocationDetails('');
       rememberNearMe({ mode: 'off' });
       // "Anywhere": show the whole country (the list follows the map). A new nonce makes the map move even if it was already there.
       const all = cities.all || DEFAULT_CITIES.all;
@@ -289,9 +307,9 @@ export default function App() {
   // The header "Near Me" button: refresh the position and filter to the default radius.
   const handleUseMyLocation = async () => {
     userPicked();
-    const { loc, error } = await locateMe();
+    const { loc, error, details } = await locateMe();
     if (!loc) {
-      window.alert(error);
+      window.alert(details ? `${error}\n\n${details}` : error);
       return;
     }
     showWholeCountry();
@@ -679,6 +697,7 @@ export default function App() {
           {locationError && (
             <span className="near-error" role="alert">
               {locationError}
+              {locationDetails && <small className="near-details">{locationDetails}</small>}
               {!/permission was denied|https/i.test(locationError) && (
                 <button type="button" className="near-retry" onClick={() => { userChoseRef.current = false; autoLocate(); }}>
                   Try again

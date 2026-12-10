@@ -23,7 +23,7 @@ test.after(async () => {
 async function open(steps) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   await context.addInitScript((s) => {
-    window.__geo = { steps: [...s], calls: [] };
+    window.__geo = { steps: [...s], calls: [], watchCalls: [] };
     const pos = { coords: { latitude: 47.3779, longitude: 8.5403, accuracy: 50 }, timestamp: Date.now() };
     Object.defineProperty(navigator, 'geolocation', {
       configurable: true,
@@ -36,7 +36,15 @@ async function open(steps) {
           else if (step === 'timeout') setTimeout(() => err({ code: 3, message: 'timeout' }), 50);
           else if (step === 'denied') setTimeout(() => err({ code: 1, message: 'denied' }), 50);
         },
-        watchPosition: () => 1,
+        watchPosition(ok, err, opts) {
+          window.__geo.watchCalls.push(opts || {});
+          const step = window.__geo.steps.shift() || 'never';
+          if (step === 'ok') setTimeout(() => ok(pos), 50);
+          else if (step === 'unavailable') setTimeout(() => err({ code: 2, message: 'unavailable' }), 50);
+          else if (step === 'timeout') setTimeout(() => err({ code: 3, message: 'timeout' }), 50);
+          else if (step === 'denied') setTimeout(() => err({ code: 1, message: 'denied' }), 50);
+          return 1;
+        },
         clearWatch() {},
       },
     });
@@ -60,7 +68,7 @@ test('while the browser is still working it says so, then explains that it may b
 });
 
 test('regression: a failed automatic lookup is not silent: it says so and offers Try again', { skip: skip() }, async () => {
-  const { page, context } = await open(['unavailable']);
+  const { page, context } = await open(['unavailable', 'unavailable']);
   await page.waitForSelector('.near-error', { timeout: 3000 });
   assert.match(await page.textContent('.near-error'), /could not work out where you are/i);
   assert.equal(await page.locator('.near-retry').count(), 1);
@@ -69,7 +77,7 @@ test('regression: a failed automatic lookup is not silent: it says so and offers
 });
 
 test('a lookup that times out says it took too long', { skip: skip() }, async () => {
-  const { page, context } = await open(['timeout']);
+  const { page, context } = await open(['timeout', 'timeout']);
   await page.waitForSelector('.near-error', { timeout: 3000 });
   assert.match(await page.textContent('.near-error'), /took too long/i);
   assert.equal(await page.locator('.near-retry').count(), 1);
@@ -77,13 +85,13 @@ test('a lookup that times out says it took too long', { skip: skip() }, async ()
 });
 
 test('Try again looks again, and on success turns Near me on and removes the message', { skip: skip() }, async () => {
-  const { page, context } = await open(['unavailable', 'ok']);
+  const { page, context } = await open(['unavailable', 'unavailable', 'ok']);
   await page.waitForSelector('.near-retry', { timeout: 3000 });
   await page.click('.near-retry');
   await page.waitForFunction(() => document.querySelector('.near-me-group .filter-pill[aria-pressed="true"]'), null, { timeout: 5000 });
   assert.equal(await page.locator('.near-error').count(), 0);
   assert.equal(await page.locator('.near-retry').count(), 0);
-  assert.equal(await page.evaluate(() => window.__geo.calls.length), 2);
+  assert.equal(await page.evaluate(() => window.__geo.calls.length), 2, 'one fresh lookup per press of Try again');
   await context.close();
 });
 
@@ -96,10 +104,78 @@ test('a denied permission stays silent (the visitor said no; no nagging)', { ski
 });
 
 test('the automatic lookup accepts a recent cached fix and waits long enough for a slow first one', { skip: skip() }, async () => {
-  const { page, context } = await open(['ok']);
-  const opts = await page.evaluate(() => window.__geo.calls[0]);
-  assert.equal(opts.enableHighAccuracy, false, 'a coarse fix is enough and much faster');
-  assert.ok(opts.maximumAge >= 300000, `maximumAge ${opts.maximumAge}`);
-  assert.ok(opts.timeout >= 15000, `timeout ${opts.timeout}`);
+  const { page, context } = await open(['timeout', 'ok']);
+  await page.waitForFunction(() => window.__geo.watchCalls.length > 0, null, { timeout: 5000 });
+  const { first, watch } = await page.evaluate(() => ({ first: window.__geo.calls[0], watch: window.__geo.watchCalls[0] }));
+  assert.equal(first.enableHighAccuracy, false, 'a coarse fix is enough and much faster');
+  assert.ok(first.maximumAge >= 300000, `maximumAge ${first.maximumAge}`);
+  assert.ok(first.timeout + watch.timeout >= 15000, `total wait ${first.timeout + watch.timeout} ms`);
+  await context.close();
+});
+
+test('regression: a first lookup that times out is not the end: the app keeps listening and uses the answer', { skip: skip() }, async () => {
+  // Owner report 2026-12-10: desktop Chrome (permission already Allow) said "took too long" while Google Maps found the laptop at once.
+  const { page, context } = await open(['timeout', 'ok']);
+  await page.waitForFunction(() => document.querySelector('.near-me-group .filter-pill[aria-pressed="true"]'), null, { timeout: 5000 });
+  assert.equal(await page.locator('.near-error').count(), 0, 'no error is shown when the second try works');
+  assert.equal(await page.evaluate(() => window.__geo.watchCalls.length), 1);
+  await context.close();
+});
+
+test('when both tries fail the message names what each one said, so it can be passed on', { skip: skip() }, async () => {
+  const { page, context } = await open(['timeout', 'unavailable']);
+  await page.waitForSelector('.near-details', { timeout: 3000 });
+  const text = await page.textContent('.near-details');
+  for (const needle of ['getCurrentPosition', 'timed out', 'watchPosition', 'unavailable', 'permission: prompt', 'tab: visible']) {
+    assert.ok(text.includes(needle), `${needle} in: ${text}`);
+  }
+  assert.equal(await page.locator('.near-retry').count(), 1);
+  await context.close();
+});
+
+async function openStandalone(steps) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+  await context.addInitScript((s) => {
+    window.__geo = { steps: [...s], calls: [], watchCalls: [], alerts: [] };
+    window.alert = (m) => window.__geo.alerts.push(String(m));
+    const pos = { coords: { latitude: 47.3779, longitude: 8.5403, accuracy: 50 }, timestamp: Date.now() };
+    const answer = (ok, err) => {
+      const step = window.__geo.steps.shift() || 'never';
+      if (step === 'ok') setTimeout(() => ok(pos), 30);
+      else if (step === 'timeout') setTimeout(() => err({ code: 3, message: 'Timeout expired' }), 30);
+      else if (step === 'unavailable') setTimeout(() => err({ code: 2, message: 'unavailable' }), 30);
+      else if (step === 'denied') setTimeout(() => err({ code: 1, message: 'denied' }), 30);
+    };
+    Object.defineProperty(navigator, 'geolocation', {
+      configurable: true,
+      value: {
+        getCurrentPosition(ok, err, opts) { window.__geo.calls.push(opts || {}); answer(ok, err); },
+        watchPosition(ok, err, opts) { window.__geo.watchCalls.push(opts || {}); answer(ok, err); return 1; },
+        clearWatch() {},
+      },
+    });
+  }, steps);
+  const page = await context.newPage();
+  await routeOffline(page);
+  await page.goto(`${app.standalone}/`);
+  await page.waitForSelector('#btn-near-me', { timeout: 20000 });
+  return { page, context };
+}
+
+test('regression: standalone page: a first lookup that times out is retried by listening, and no error pops up', { skip: skip() }, async () => {
+  const { page, context } = await openStandalone(['timeout', 'ok']);
+  await page.click('#btn-near-me');
+  await page.waitForFunction(() => window.__geo.watchCalls.length === 1, null, { timeout: 5000 });
+  await page.waitForTimeout(400);
+  assert.deepEqual(await page.evaluate(() => window.__geo.alerts), []);
+  await context.close();
+});
+
+test('standalone page: when both tries fail the pop-up says what the browser said', { skip: skip() }, async () => {
+  const { page, context } = await openStandalone(['timeout', 'unavailable']);
+  await page.click('#btn-near-me');
+  await page.waitForFunction(() => window.__geo.alerts.length === 1, null, { timeout: 5000 });
+  const text = (await page.evaluate(() => window.__geo.alerts))[0];
+  for (const needle of ['getCurrentPosition', 'timed out', 'watchPosition', 'unavailable']) assert.ok(text.includes(needle), `${needle} in: ${text}`);
   await context.close();
 });
