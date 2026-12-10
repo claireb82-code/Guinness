@@ -93,7 +93,7 @@ test('locationErrorMessage covers permission, timeout, unavailable and unsupport
   assert.match(locationErrorMessage(undefined), /https/i);
 });
 
-import { pickRadius } from '../../src/geo.js';
+import { pickRadius, requestPosition, describeLocationAttempts } from '../../src/geo.js';
 import { readNearMePref, writeNearMePref, NEAR_ME_PREF_KEY } from '../../src/nearMePref.js';
 
 test('pickRadius: the smallest radius at or above the minimum that has a venue, else null', () => {
@@ -168,4 +168,74 @@ test('there is a 2 km step, so a nearest venue just over 1 km does not jump to 5
   const home = { lat: 46.8027, lng: 9.836 };
   const at = (km) => ({ id: `v${km}`, lat: home.lat + km / 111.19, lng: home.lng });
   assert.equal(pickRadius([at(1.012)], home), 2);
+});
+
+
+// ---- Asking the browser for the position (owner report 2026-12-10: desktop Chrome says "took too long" although Google Maps finds
+// the same laptop at once. getCurrentPosition alone can time out where a listener that keeps waiting succeeds.)
+const POS = { coords: { latitude: 47.37, longitude: 8.54 } };
+function fakeGeo({ current, watch } = {}) {
+  const log = { current: [], watch: [], cleared: [] };
+  return {
+    log,
+    getCurrentPosition(ok, err, opts) { log.current.push(opts); queueMicrotask(() => (current.ok ? ok(POS) : err(current))); },
+    watchPosition(ok, err, opts) { log.watch.push(opts); queueMicrotask(() => (watch.ok ? ok(POS) : err(watch))); return 7; },
+    clearWatch(id) { log.cleared.push(id); },
+  };
+}
+
+test('requestPosition: a normal answer needs no second try', async () => {
+  const geo = fakeGeo({ current: { ok: true }, watch: { code: 3 } });
+  const r = await requestPosition(geo);
+  assert.equal(r.pos, POS);
+  assert.equal(geo.log.watch.length, 0);
+  assert.equal(geo.log.current[0].enableHighAccuracy, false);
+  assert.ok(geo.log.current[0].maximumAge >= 300000, 'a recent cached fix is accepted');
+});
+
+test('regression: when getCurrentPosition times out, a listener that keeps waiting is tried and its answer is used', async () => {
+  const geo = fakeGeo({ current: { code: 3, message: 'Timeout expired' }, watch: { ok: true } });
+  const r = await requestPosition(geo);
+  assert.equal(r.pos, POS);
+  assert.equal(geo.log.watch.length, 1);
+  assert.ok(geo.log.watch[0].timeout >= 15000, 'the second try waits a good while');
+  assert.deepEqual(geo.log.cleared, [7], 'the listener is always stopped (it would drain the battery)');
+});
+
+test('requestPosition: "position unavailable" is retried the same way', async () => {
+  const geo = fakeGeo({ current: { code: 2, message: 'kCLErrorLocationUnknown' }, watch: { ok: true } });
+  assert.equal((await requestPosition(geo)).pos, POS);
+});
+
+test('requestPosition: a refusal is final (no second try, nothing to wait for)', async () => {
+  const geo = fakeGeo({ current: { code: 1, message: 'User denied Geolocation' }, watch: { ok: true } });
+  await assert.rejects(requestPosition(geo), (e) => e.code === 1);
+  assert.equal(geo.log.watch.length, 0);
+});
+
+test('requestPosition: when both tries fail the error keeps the last code and what each try said', async () => {
+  const geo = fakeGeo({ current: { code: 3, message: 'Timeout expired' }, watch: { code: 2, message: 'Network location provider returned error code 403' } });
+  await assert.rejects(requestPosition(geo), (e) => {
+    assert.equal(e.code, 2);
+    assert.equal(e.attempts.length, 2);
+    return true;
+  });
+  assert.deepEqual(geo.log.cleared, [7]);
+});
+
+test('requestPosition: no geolocation at all is reported as unsupported', async () => {
+  await assert.rejects(requestPosition(undefined), (e) => e.message === 'unsupported');
+});
+
+test('describeLocationAttempts says what each try returned, in words a person can pass on', () => {
+  const text = describeLocationAttempts({
+    attempts: [
+      { method: 'getCurrentPosition', code: 3, message: 'Timeout expired', ms: 8012 },
+      { method: 'watchPosition', code: 2, message: 'Network location provider returned error code 403', ms: 410 },
+    ],
+  }, { permission: 'granted', visibility: 'visible' });
+  for (const needle of ['getCurrentPosition', 'timed out', '8.0 s', 'watchPosition', 'unavailable', '403', 'permission: granted', 'tab: visible']) {
+    assert.ok(text.includes(needle), `${needle} in: ${text}`);
+  }
+  assert.equal(describeLocationAttempts({}, {}), '', 'nothing to say, nothing shown');
 });
