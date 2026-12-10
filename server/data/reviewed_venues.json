@@ -1,5 +1,5 @@
 {
-  "note": "Venues the site owner has already checked by hand on Google Maps. A review page must never list these again. 'keep' = real and open (says nothing about Guinness); 'investigate' = being looked at, not yet decided. Removed venues are in excluded_venues.json.",
+  "note": "Venues the site owner has already checked by hand on Google Maps. A review page must never list these again. 'keep' = real and open (says nothing about Guinness); 'investigate' = being looked at, not yet decided; 'no_guinness' = real and open, and the owner confirmed it does not serve Guinness (shown as \"No Guinness found\", with 'checkedOn' and a 'note'). Removed venues are in excluded_venues.json.",
   "checkedOn": "2026-11-12",
   "reviewed": [
     {
@@ -107,8 +107,10 @@
     {
       "id": "ch-ov-4085a610-e95a-4d64-9008-c9c3a4b2c485",
       "name": "Ned Kelly Lounge",
-      "decision": "keep",
-      "list": "overture-possible"
+      "decision": "no_guinness",
+      "list": "overture-possible",
+      "checkedOn": "2026-12-10",
+      "note": "The owner confirmed it does not serve Guinness. Its only evidence was an Irish-sounding name."
     },
     {
       "id": "ch-node-279180955",

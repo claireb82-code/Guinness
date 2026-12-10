@@ -1464,6 +1464,45 @@ def _ids_in(path, key):
     return {r["id"] for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)} if isinstance(rows, list) else set()
 
 
+_OWNER_VERDICT_CACHE = {}  # path -> (mtime_ns, verdicts): enrich_venue asks once per venue, the file is read only when it changes
+
+
+def load_owner_no_guinness():
+    """{venue id: row} for venues the owner checked by hand and confirmed do NOT serve Guinness (reviewed_venues.json, decision "no_guinness").
+
+    Unlike ``excluded_venues.json`` the venue stays on the map: it is real and open, and the honest label is "No Guinness found" rather
+    than a guess such as "Possible" from an Irish-sounding name. A missing or malformed file means no verdicts."""
+    path = REVIEWED_VENUES_PATH
+    try:
+        mtime = os.stat(path).st_mtime_ns
+    except OSError:
+        return {}
+    hit = _OWNER_VERDICT_CACHE.get(path)
+    if hit and hit[0] == mtime:
+        return hit[1]
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            rows = json.load(f).get("reviewed")
+    except (OSError, ValueError, AttributeError):
+        rows = None
+    verdicts = (
+        {r["id"]: r for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str) and r.get("decision") == "no_guinness"}
+        if isinstance(rows, list)
+        else {}
+    )
+    _OWNER_VERDICT_CACHE[path] = (mtime, verdicts)
+    return verdicts
+
+
+def owner_no_guinness_summary(row):
+    """The status for a venue the owner confirmed has no Guinness. The owner's own check is the evidence, so it outranks any guess or report."""
+    when = row.get("checkedOn")
+    reason = "The site owner checked: no Guinness here"
+    if isinstance(when, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", when):
+        reason += f" ({when})"
+    return {"status": "no_guinness", "statusLabel": "No Guinness found", "reason": reason, "confidence": 95, "servingFormat": "none"}
+
+
 def load_excluded_ids():
     """Venue ids the owner found missing or permanently closed, or that are the same place listed twice: never served, whatever a crawl finds."""
     return _ids_in(EXCLUDED_VENUES_PATH, "excluded") | _ids_in(EXCLUDED_VENUES_PATH, "duplicates")
@@ -1544,7 +1583,7 @@ def alert_denial(venue, kind, note=""):
 
 
 def load_reviewed_ids():  # called by the review-page tooling (a review list must never show these again); the tests cover it
-    """Every venue the owner has already checked by hand (kept, still being investigated, or removed). A review list must never show these again."""
+    """Every venue the owner has already checked by hand (kept, still being investigated, confirmed to have no Guinness, or removed). A review list must never show these again."""
     return _ids_in(REVIEWED_VENUES_PATH, "reviewed") | load_excluded_ids()
 
 
@@ -1830,7 +1869,8 @@ def enrich_venue(venue, store):
             "recentReports": [{k: val for k, val in r.items() if k != "pintRating"} for r in (saved_reports + (cc.get("recentReports") or []))[:8]],
         }
 
-    v["guinnessSummary"] = compute_guinness_status(v)
+    verdict = load_owner_no_guinness().get(vid)
+    v["guinnessSummary"] = owner_no_guinness_summary(verdict) if verdict else compute_guinness_status(v)
     return v
 
 
