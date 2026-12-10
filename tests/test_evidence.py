@@ -238,8 +238,9 @@ class BundledDataTests(unittest.TestCase):
                     self.assertTrue(any("guinness" in s.lower() for s in v["menuCheck"]["snippets"]), v["menuCheck"]["snippets"])
 
     def test_guesses_never_read_as_confirmed(self):
+        owner_checked = set(app.load_owner_no_guinness())  # the owner confirmed these have no Guinness: no longer a guess (tests/test_reviewed.py)
         for v in self.enriched:
-            if v.get("tagCheck") and not v["menuCheck"]["foundOnMenu"]:
+            if v.get("tagCheck") and not v["menuCheck"]["foundOnMenu"] and v["id"] not in owner_checked:
                 with self.subTest(venue=v["name"]):
                     self.assertEqual(v["guinnessSummary"]["status"], "likely_serves")
                     self.assertEqual(v["guinnessSummary"]["statusLabel"], "Possible")

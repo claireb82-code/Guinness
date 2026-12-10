@@ -234,9 +234,19 @@ class OwnerReviewDataTests(unittest.TestCase):
         ids = [r["id"] for r in rows]
         self.assertEqual(len(ids), len(set(ids)), "a venue is reviewed once")
         self.assertFalse(set(ids) & app._ids_in(app.EXCLUDED_VENUES_PATH, "excluded"))
-        self.assertEqual({r["decision"] for r in rows}, {"keep", "investigate"})
+        self.assertEqual({r["decision"] for r in rows}, {"keep", "investigate", "no_guinness"})
         self.assertEqual(sum(1 for r in rows if r["decision"] == "investigate"), 8, "11 minus the 3 merged duplicates")
         self.assertFalse(set(ids) & app._ids_in(app.EXCLUDED_VENUES_PATH, "duplicates"))
+
+    def test_regression_ned_kelly_lounge_dielsdorf_the_owner_confirmed_has_no_guinness(self):
+        """Owner, 2026-12-10: "Ned Kelly Lounge, Ruchwiesenstrasse 5, 8157 Dielsdorf has confirmed no Guinness but it is still showing as a
+        possible". Its only evidence was an Irish-sounding name, so it kept the guess "Possible" although its website was read and says nothing."""
+        served = {v["id"]: v for v in app.get_all_combined_venues({})}
+        ned = served["ch-ov-4085a610-e95a-4d64-9008-c9c3a4b2c485"]
+        summary = app.enrich_venue(ned, {})["guinnessSummary"]
+        self.assertEqual((summary["status"], summary["statusLabel"], summary["servingFormat"]), ("no_guinness", "No Guinness found", "none"))
+        self.assertIn("site owner", summary["reason"])
+        self.assertIn("2026-12-10", summary["reason"], "says when it was checked")
 
     def test_reviewed_venues_stay_on_the_map_except_the_removed(self):
         with open(os.path.join(ROOT, "server", "data", "reviewed_venues.json"), encoding="utf-8") as f:
@@ -372,3 +382,65 @@ class OutsideSwitzerlandTests(unittest.TestCase):
         with open(os.path.join(ROOT, "server", "data", "excluded_venues.json"), encoding="utf-8") as f:
             entry = next(e for e in json.load(f)["excluded"] if e["id"] == "ch-node-571498235")
         self.assertIn("Konstanz", entry["reason"])
+
+
+class OwnerVerdictTests(unittest.TestCase):
+    """reviewed_venues.json decision "no_guinness": the owner checked by hand and the venue does not serve Guinness. Stays on the map, honestly labelled."""
+
+    VENUE = {
+        "id": "v1", "name": "Irish-ish Bar", "address": "A", "lat": 47.0, "lng": 8.0, "category": "bar",
+        "tagCheck": {"kind": "irish_name", "text": "The name suggests an Irish pub. Nothing was checked, so this is a guess."},
+        "menuCheck": {"checked": True, "foundOnMenu": False, "snippets": ["The website was read: no Guinness text found."]},
+    }
+
+    def summary(self, rows, venue=None, store=None):
+        path = write({"reviewed": rows})
+        try:
+            with mock.patch.object(app, "REVIEWED_VENUES_PATH", path):
+                return app.enrich_venue(venue or self.VENUE, store or {})["guinnessSummary"]
+        finally:
+            os.unlink(path)
+
+    def test_without_a_verdict_the_irish_name_stays_possible(self):
+        self.assertEqual(self.summary([{"id": "v1", "decision": "keep"}])["status"], "likely_serves")
+        self.assertEqual(self.summary([])["status"], "likely_serves")
+
+    def test_a_no_guinness_verdict_overrides_the_guess(self):
+        s = self.summary([{"id": "v1", "decision": "no_guinness", "checkedOn": "2026-12-10"}])
+        self.assertEqual((s["status"], s["statusLabel"], s["servingFormat"]), ("no_guinness", "No Guinness found", "none"))
+        self.assertGreaterEqual(s["confidence"], 90)
+        self.assertEqual(s["reason"], "The site owner checked: no Guinness here (2026-12-10)")
+
+    def test_the_owners_word_beats_a_website_mention_and_visitor_confirmations(self):
+        venue = {**self.VENUE, "menuCheck": {"checked": True, "foundOnMenu": True, "snippets": ["Guinness on tap"]}}
+        store = {"crowdReports": {"v1": [{"servingFormat": "draught"}, {"servingFormat": "draught"}]}}
+        s = self.summary([{"id": "v1", "decision": "no_guinness"}], venue, store)
+        self.assertEqual(s["status"], "no_guinness")
+
+    def test_it_only_applies_to_the_venue_named_and_a_missing_date_is_fine(self):
+        s = self.summary([{"id": "other", "decision": "no_guinness"}])
+        self.assertEqual(s["status"], "likely_serves")
+        s = self.summary([{"id": "v1", "decision": "no_guinness", "checkedOn": "yesterday <script>"}])
+        self.assertEqual(s["reason"], "The site owner checked: no Guinness here", "a malformed date is left out, never echoed")
+
+    def test_a_missing_or_malformed_file_changes_nothing(self):
+        for content in ("not json", '{"reviewed": "x"}', '{"reviewed": [1, {"decision": "no_guinness"}]}', "[]"):
+            f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+            f.write(content)
+            f.close()
+            try:
+                with mock.patch.object(app, "REVIEWED_VENUES_PATH", f.name):
+                    self.assertEqual(app.load_owner_no_guinness(), {}, content)
+                    self.assertEqual(app.enrich_venue(self.VENUE, {})["guinnessSummary"]["status"], "likely_serves")
+            finally:
+                os.unlink(f.name)
+        with mock.patch.object(app, "REVIEWED_VENUES_PATH", "/nonexistent.json"):
+            self.assertEqual(app.load_owner_no_guinness(), {})
+
+    def test_a_venue_with_a_verdict_is_still_never_listed_for_review_again(self):
+        path = write({"reviewed": [{"id": "v1", "decision": "no_guinness"}]})
+        try:
+            with mock.patch.object(app, "REVIEWED_VENUES_PATH", path):
+                self.assertIn("v1", app.load_reviewed_ids())
+        finally:
+            os.unlink(path)
